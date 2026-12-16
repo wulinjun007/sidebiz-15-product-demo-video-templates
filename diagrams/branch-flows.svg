@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行 / 模型超时 / 人工退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,sans-serif">
+<rect width="960" height="340" fill="#f4efe6"/>
+<line class="e n r" data-a="in" data-b="gen" x1="140" y1="170" x2="170" y2="170" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e n r" data-a="gen" data-b="human" x1="290" y1="170" x2="320" y2="170" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e n t r" data-a="human" data-b="chk" x1="440" y1="170" x2="500" y2="170" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e n t r" data-a="chk" data-b="gate" x1="620" y1="170" x2="660" y2="170" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e n t r" data-a="gate" data-b="out" x1="780" y1="170" x2="820" y2="170" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e t" data-a="in" data-b="local" x1="80" y1="150" x2="170" y2="60" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e t" data-a="local" data-b="human" x1="290" y1="60" x2="380" y2="150" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e r" data-a="gate" data-b="regen" x1="720" y1="190" x2="620" y2="290" stroke="#cfc4b4" stroke-width="2"/>
+<line class="e r" data-a="regen" data-b="chk" x1="560" y1="270" x2="560" y2="190" stroke="#cfc4b4" stroke-width="2"/>
+<g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="80" y="167" text-anchor="middle" font-size="12" fill="#211514">类型 · 时长</text>
+<text x="80" y="182" text-anchor="middle" font-size="12" fill="#211514">比例 → 结构</text>
+</g>
+<g class="nd" data-n="gen"><rect x="170" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="230" y="167" text-anchor="middle" font-size="12" fill="#211514">remote LLM</text>
+<text x="230" y="182" text-anchor="middle" font-size="12" fill="#211514">写字幕初稿</text>
+</g>
+<g class="nd" data-n="human"><rect x="320" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="380" y="167" text-anchor="middle" font-size="12" fill="#211514">人定钩子</text>
+<text x="380" y="182" text-anchor="middle" font-size="12" fill="#211514">跑录屏脚本</text>
+</g>
+<g class="nd" data-n="chk"><rect x="500" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="560" y="167" text-anchor="middle" font-size="12" fill="#211514">自动检查</text>
+<text x="560" y="182" text-anchor="middle" font-size="12" fill="#211514">落拍·聚焦·字数</text>
+</g>
+<g class="nd" data-n="gate"><rect x="660" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="720" y="167" text-anchor="middle" font-size="12" fill="#211514">interrupt</text>
+<text x="720" y="182" text-anchor="middle" font-size="12" fill="#211514">手机上审片</text>
+</g>
+<g class="nd" data-n="out"><rect x="820" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="880" y="167" text-anchor="middle" font-size="12" fill="#211514">渲染导出</text>
+<text x="880" y="182" text-anchor="middle" font-size="12" fill="#211514">16:9 + 9:16</text>
+</g>
+<g class="nd" data-n="local"><rect x="170" y="40" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="230" y="57" text-anchor="middle" font-size="12" fill="#211514">fallback</text>
+<text x="230" y="72" text-anchor="middle" font-size="12" fill="#211514">本地字幕模板</text>
+</g>
+<g class="nd" data-n="regen"><rect x="500" y="270" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
+<text x="560" y="287" text-anchor="middle" font-size="12" fill="#211514">只重做</text>
+<text x="560" y="302" text-anchor="middle" font-size="12" fill="#211514">被退回的镜头</text>
+</g>
+<text x="20" y="325" font-size="12" fill="#5a4a47">黑＝正常 · 红＝模型超时 · 虚线＝人工退回 ｜ 自动检查为本机实测（t2–t5）；模型只写字幕初稿，镜头顺序由人定</text></svg>

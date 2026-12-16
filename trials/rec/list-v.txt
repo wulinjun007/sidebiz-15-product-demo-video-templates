@@ -1,0 +1,4 @@
+file '/workspace/sidebiz-sites/15-product-demo-video-templates/trials/rec/part-S1-v.mp4'
+file '/workspace/sidebiz-sites/15-product-demo-video-templates/trials/rec/part-S2-v.mp4'
+file '/workspace/sidebiz-sites/15-product-demo-video-templates/trials/rec/part-S3-v.mp4'
+file '/workspace/sidebiz-sites/15-product-demo-video-templates/trials/rec/part-S4-v.mp4'

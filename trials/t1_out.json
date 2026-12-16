@@ -1,0 +1,859 @@
+{
+ "url": "http://127.0.0.1:8915/index.html",
+ "axe_version": "4.14.1",
+ "checks": [
+  {
+   "name": "打开页面不自动播放、不跳走",
+   "pass": true,
+   "detail": {
+    "y": 0,
+    "s": {
+     "playing": false,
+     "t": 0.6,
+     "rec": false
+    },
+    "sum": "AI 工具 / SaaS · 30 秒 · 16:9 · 100 BPM（每拍 0.60 秒）· 6 个镜头",
+    "rows": 6,
+    "cw": 960,
+    "ch": 540
+   }
+  },
+  {
+   "name": "默认 AI 工具 · 30 秒 · 16:9：6 个镜头，画布 960×540",
+   "pass": true,
+   "detail": {
+    "y": 0,
+    "s": {
+     "playing": false,
+     "t": 0.6,
+     "rec": false
+    },
+    "sum": "AI 工具 / SaaS · 30 秒 · 16:9 · 100 BPM（每拍 0.60 秒）· 6 个镜头",
+    "rows": 6,
+    "cw": 960,
+    "ch": 540
+   }
+  },
+  {
+   "name": "45 种组合全部生成，总时长 = 目标时长",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "45 种组合的剪切点全部落在拍上",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "分镜表行数 = 镜头数",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "画布尺寸随比例变化（16:9 960×540 / 9:16 540×960 / 1:1 720×720）",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "每种组合都有结果镜头且停留 ≥ 1.5 秒",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "字幕超速只出现在 15 秒版的钩子（2 秒）",
+   "pass": true,
+   "detail": [
+    "ai/15/16:9：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "ai/15/9:16：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "ai/15/1:1：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "hmi/15/16:9：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "hmi/15/9:16：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "hmi/15/1:1：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "dev/15/16:9：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "dev/15/9:16：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+    "dev/15/1:1：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ]
+  },
+  {
+   "name": "播放后时间前进、画面在变",
+   "pass": true,
+   "detail": {
+    "s1": {
+     "playing": true,
+     "t": 0.39619999999552963,
+     "rec": false
+    },
+    "s2": {
+     "playing": true,
+     "t": 3.0128999999985098,
+     "rec": false
+    },
+    "h1": 197246,
+    "h2": 268545
+   }
+  },
+  {
+   "name": "再按一次暂停",
+   "pass": true,
+   "detail": {
+    "playing": false,
+    "t": 3.0462999999970197,
+    "rec": false
+   }
+  },
+  {
+   "name": "结果标签可用方向键切换",
+   "pass": true,
+   "detail": {}
+  },
+  {
+   "name": "下载 JSON：6 个镜头，字段含 kind / beats / caps（与 t3 渲染脚本同名）",
+   "pass": true,
+   "detail": {
+    "name": "storyboard-ai-30s-16x9-20261217.json",
+    "keys": [
+     "id",
+     "seg",
+     "kind",
+     "beats",
+     "start",
+     "startBeat",
+     "dur",
+     "visual",
+     "camera",
+     "caption",
+     "cps",
+     "trans",
+     "hits",
+     "caps"
+    ]
+   }
+  },
+  {
+   "name": "下载 Markdown：分镜表 + 自动检查 + 人工检查 + 导出参数",
+   "pass": true,
+   "detail": {
+    "bytes": 1632
+   }
+  },
+  {
+   "name": "WebM 导出：解码时长 ≈ 15 秒（±0.5）",
+   "pass": true,
+   "detail": {
+    "exportSec": 15.056,
+    "bytes": 766599,
+    "containerDuration": "N/A",
+    "decodedTime": "time=00:00:15.00",
+    "frames": 450
+   }
+  },
+  {
+   "name": "WebM 帧数 ≥ 300（≥ 20 fps）",
+   "pass": true,
+   "detail": {
+    "exportSec": 15.056,
+    "bytes": 766599,
+    "containerDuration": "N/A",
+    "decodedTime": "time=00:00:15.00",
+    "frames": 450
+   }
+  },
+  {
+   "name": "两支样片可加载：12.6 秒，1280×720 与 720×1280，带字幕轨",
+   "pass": true,
+   "detail": [
+    {
+     "k": "v16",
+     "dur": 12.6,
+     "w": 1280,
+     "h": 720,
+     "track": 1,
+     "cues": 7
+    },
+    {
+     "k": "v9",
+     "dur": 12.6,
+     "w": 720,
+     "h": 1280,
+     "track": 1,
+     "cues": 7
+    }
+   ]
+  },
+  {
+   "name": "反向对照：无名称按钮被 axe 检出",
+   "pass": true,
+   "detail": {
+    "ids": [
+     "button-name"
+    ]
+   }
+  },
+  {
+   "name": "无页面错误",
+   "pass": true,
+   "detail": []
+  }
+ ],
+ "axe": {
+  "index-initial": [],
+  "ratio-9x16": [],
+  "tab-checks": [],
+  "negative-control": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "nodes": 1,
+    "target": [
+     "#neg"
+    ]
+   }
+  ]
+ },
+ "combos": [
+  {
+   "k": "ai/15/16:9",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 960,
+   "ch": 540,
+   "warn": [
+    "S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "ai/15/9:16",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 540,
+   "ch": 960,
+   "warn": [
+    "S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "ai/15/1:1",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 720,
+   "ch": 720,
+   "warn": [
+    "S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "ai/30/16:9",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "ai/30/9:16",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "ai/30/1:1",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "ai/60/16:9",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "ai/60/9:16",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "ai/60/1:1",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "app/15/16:9",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "app/15/9:16",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "app/15/1:1",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "app/30/16:9",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "app/30/9:16",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "app/30/1:1",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "app/60/16:9",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "app/60/9:16",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "app/60/1:1",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "case/15/16:9",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "case/15/9:16",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "case/15/1:1",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "case/30/16:9",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "case/30/9:16",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "case/30/1:1",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "case/60/16:9",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "case/60/9:16",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "case/60/1:1",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "hmi/15/16:9",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 960,
+   "ch": 540,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "hmi/15/9:16",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 540,
+   "ch": 960,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "hmi/15/1:1",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 720,
+   "ch": 720,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "hmi/30/16:9",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "hmi/30/9:16",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "hmi/30/1:1",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "hmi/60/16:9",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "hmi/60/9:16",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "hmi/60/1:1",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "dev/15/16:9",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 960,
+   "ch": 540,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "dev/15/9:16",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 540,
+   "ch": 960,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "dev/15/1:1",
+   "total": 15,
+   "dur": 15,
+   "onBeat": true,
+   "shots": 4,
+   "rows": 4,
+   "cw": 720,
+   "ch": 720,
+   "warn": [
+    "S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+   ],
+   "hasResult": true,
+   "resultDur": 3
+  },
+  {
+   "k": "dev/30/16:9",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "dev/30/9:16",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "dev/30/1:1",
+   "total": 30,
+   "dur": 30,
+   "onBeat": true,
+   "shots": 6,
+   "rows": 6,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 4.8
+  },
+  {
+   "k": "dev/60/16:9",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 960,
+   "ch": 540,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "dev/60/9:16",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 540,
+   "ch": 960,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  },
+  {
+   "k": "dev/60/1:1",
+   "total": 60,
+   "dur": 60,
+   "onBeat": true,
+   "shots": 8,
+   "rows": 8,
+   "cw": 720,
+   "ch": 720,
+   "warn": [],
+   "hasResult": true,
+   "resultDur": 8
+  }
+ ],
+ "warnSummary": [
+  "ai/15/16:9：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "ai/15/9:16：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "ai/15/1:1：S1 字幕每秒 6.3 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "hmi/15/16:9：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "hmi/15/9:16：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "hmi/15/1:1：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "dev/15/16:9：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "dev/15/9:16：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头",
+  "dev/15/1:1：S1 字幕每秒 5.6 字，超过 5 字（建议值）：缩短字幕或加长镜头"
+ ],
+ "webmSize": [
+  960,
+  540
+ ],
+ "webm": {
+  "exportSec": 15.056,
+  "bytes": 766599,
+  "containerDuration": "N/A",
+  "decodedTime": "time=00:00:15.00",
+  "frames": 450
+ },
+ "pageErrors": [],
+ "totalSec": 23.079,
+ "summary": {
+  "checks": 18,
+  "passed": 18,
+  "axe_violations": {
+   "index-initial": 0,
+   "ratio-9x16": 0,
+   "tab-checks": 0,
+   "negative-control": 1
+  },
+  "webm": {
+   "exportSec": 15.056,
+   "bytes": 766599,
+   "containerDuration": "N/A",
+   "decodedTime": "time=00:00:15.00",
+   "frames": 450
+  }
+ }
+}

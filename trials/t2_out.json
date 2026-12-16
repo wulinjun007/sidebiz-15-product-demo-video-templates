@@ -1,0 +1,86 @@
+{
+ "overlay": {
+  "take": "overlay",
+  "frames": 272,
+  "flashAt": 0.8,
+  "clicks": [
+   {
+    "label": "新版引导评审",
+    "logT": 1.573,
+    "predictedVideoT": 2.373,
+    "rippleSeenT": 2.44,
+    "errMs": 67,
+    "darkPxNearCursor": 197
+   },
+   {
+    "label": "一键整理",
+    "logT": 3.272,
+    "predictedVideoT": 4.072,
+    "rippleSeenT": 4.16,
+    "errMs": 88,
+    "darkPxNearCursor": 180
+   },
+   {
+    "label": "导出到待办",
+    "logT": 8.204,
+    "predictedVideoT": 9.004,
+    "rippleSeenT": 9.08,
+    "errMs": 76,
+    "darkPxNearCursor": 180
+   }
+  ]
+ },
+ "plain": {
+  "take": "plain",
+  "frames": 307,
+  "flashAt": 0.76,
+  "clicks": [
+   {
+    "label": "新版引导评审",
+    "logT": 1.606,
+    "predictedVideoT": 2.366,
+    "rippleSeenT": null,
+    "errMs": null,
+    "darkPxNearCursor": 52
+   },
+   {
+    "label": "一键整理",
+    "logT": 3.305,
+    "predictedVideoT": 4.065,
+    "rippleSeenT": null,
+    "errMs": null,
+    "darkPxNearCursor": 0
+   },
+   {
+    "label": "导出到待办",
+    "logT": 8.238,
+    "predictedVideoT": 8.998,
+    "rippleSeenT": null,
+    "errMs": null,
+    "darkPxNearCursor": 0
+   }
+  ]
+ },
+ "summary": {
+  "fps": 25,
+  "flashOffsetSec": 0.8,
+  "rippleDetected": "3/3",
+  "alignErrMs": [
+   67,
+   88,
+   76
+  ],
+  "maxAbsErrMs": 88,
+  "cursorPxOverlay": [
+   197,
+   180,
+   180
+  ],
+  "cursorPxPlain": [
+   52,
+   0,
+   0
+  ],
+  "plainRipple": "0/3"
+ }
+}

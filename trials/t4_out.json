@@ -1,0 +1,77 @@
+{
+ "remotion": "4.0.550",
+ "steps": [
+  {
+   "step": "bundle",
+   "ok": true,
+   "sec": 2.625
+  },
+  {
+   "step": "selectComposition",
+   "ok": true,
+   "sec": 0.263,
+   "frames": 315
+  },
+  {
+   "step": "renderMedia",
+   "ok": true,
+   "sec": 17.584
+  }
+ ],
+ "summary": {
+  "ok": true,
+  "durationSec": 12.61,
+  "sizeKB": 832,
+  "renderSec": 17.673,
+  "browser": "Remotion 自带 chrome-headless-shell",
+  "focusFound": "3/3",
+  "maxDiffVsFfmpegPx": 5,
+  "ffmpegRenderSec": 3.0,
+  "ffmpegSizeKB": 413
+ },
+ "focus": [
+  {
+   "label": "新版引导评审",
+   "t": 3.49,
+   "remotionXY": [
+    206,
+    266
+   ],
+   "ffmpegXY": [
+    205,
+    266
+   ],
+   "diffPx": 1
+  },
+  {
+   "label": "一键整理",
+   "t": 5.19,
+   "remotionXY": [
+    519,
+    453
+   ],
+   "ffmpegXY": [
+    515,
+    450
+   ],
+   "diffPx": 5
+  },
+  {
+   "label": "导出到待办",
+   "t": 8.52,
+   "remotionXY": [
+    992,
+    360
+   ],
+   "ffmpegXY": [
+    992,
+    360
+   ],
+   "diffPx": 0
+  }
+ ],
+ "cuts": [
+  2.4,
+  10.2
+ ]
+}

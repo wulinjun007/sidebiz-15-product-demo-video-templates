@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>小记 · 会议纪要整理（虚构产品）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Noto Sans CJK SC",sans-serif;background:#eef1f4;color:#1d232b;height:100vh;display:grid;grid-template-columns:240px 1fr 360px}
+aside{background:#fff;border-right:1px solid #d9dee5;padding:18px}aside h1{font-size:18px;margin:0 0 16px}aside h1 span{color:#2f7d6d}
+.note{padding:10px 12px;border-radius:8px;margin-bottom:6px;cursor:pointer}.note small{display:block;color:#6b7480}.note.on{background:#e3f1ed}
+main{padding:24px 28px;overflow:hidden}main h2{margin:0 0 4px;font-size:20px}.meta{color:#6b7480;margin-bottom:14px}
+.raw{background:#fff;border:1px solid #d9dee5;border-radius:10px;padding:16px;height:430px;overflow:hidden;color:#39424d}
+.raw p{margin:0 0 10px}.bar{margin-top:16px;display:flex;gap:10px}
+button{font:inherit;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}.pri{background:#2f7d6d;color:#fff}.sec{background:#dfe5eb;color:#1d232b}
+section{background:#fff;border-left:1px solid #d9dee5;padding:22px}section h3{margin:0 0 12px;font-size:16px}
+.empty{color:#8b939d;border:1px dashed #c9d0d8;border-radius:10px;padding:30px 16px;text-align:center}
+.load{display:none;color:#2f7d6d}.load.on{display:block}
+.card{border:1px solid #d9dee5;border-radius:10px;padding:12px 14px;margin-bottom:10px;opacity:0;transform:translateY(8px);transition:.35s}.card.in{opacity:1;transform:none}
+.card b{display:block;margin-bottom:4px}.tag{display:inline-block;background:#e3f1ed;color:#2f7d6d;border-radius:4px;padding:0 6px;font-size:12px;margin-right:4px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d232b;color:#fff;padding:10px 18px;border-radius:8px;display:none}.toast.on{display:block}
+</style></head><body>
+<aside><h1>小记 <span>·</span> 纪要</h1>
+<div class="note"><b>周一站会</b><small>12 月 14 日 · 18 分钟</small></div>
+<div class="note" id="n2"><b>新版引导评审</b><small>12 月 16 日 · 42 分钟</small></div>
+<div class="note"><b>供应商对接</b><small>12 月 16 日 · 25 分钟</small></div>
+<div class="note"><b>季度复盘</b><small>12 月 12 日 · 64 分钟</small></div></aside>
+<main><h2 id="ttl">周一站会</h2><div class="meta" id="meta">原始转写 · 3 人</div>
+<div class="raw" id="raw"><p>甲：上周的引导页数据出来了，第二步流失比较多。</p><p>乙：第二步要填三个字段，可以先只留手机号。</p><p>丙：那邮箱放到设置里补？</p><p>甲：可以。周四前出一版，乙负责交互稿，丙排期。</p><p>乙：另外首页那个空状态也要一起改。</p><p>甲：好，那就一起评审。</p></div>
+<div class="bar"><button class="pri" id="go">一键整理</button><button class="sec">重新转写</button></div></main>
+<section><h3>整理结果</h3><div class="empty" id="empty">点「一键整理」，提取决定、待办和负责人</div><div class="load" id="load">正在整理…</div><div id="out"></div>
+<button class="pri" id="exp" style="display:none;width:100%">导出到待办</button></section>
+<div class="toast" id="toast">已导出 3 条待办</div>
+<script>
+const $=id=>document.getElementById(id);
+$('n2').onclick=()=>{document.querySelectorAll('.note').forEach(n=>n.classList.remove('on'));$('n2').classList.add('on');$('ttl').textContent='新版引导评审';$('meta').textContent='原始转写 · 4 人 · 42 分钟';};
+$('go').onclick=()=>{$('empty').style.display='none';$('load').classList.add('on');setTimeout(()=>{$('load').classList.remove('on');
+const C=[['决定','引导第二步只保留手机号，邮箱移到设置页'],['待办 · 乙','周四前交新版引导交互稿'],['待办 · 丙','排期并同步首页空状态改动']];
+C.forEach((c,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML='<span class="tag">'+c[0]+'</span><b>'+c[1]+'</b>';$('out').appendChild(d);setTimeout(()=>d.classList.add('in'),120+i*180);});
+setTimeout(()=>{$('exp').style.display='block';},700);},2600);};
+$('exp').onclick=()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800);};
+</script></body></html>

@@ -1,0 +1,229 @@
+{
+ "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright",
+ "lead": 0.1,
+ "storyboard": {
+  "product": "小记（虚构的会议纪要工具）",
+  "ratio": "16:9",
+  "bpm": 100,
+  "shots": [
+   {
+    "id": "S1",
+    "kind": "title",
+    "beats": 4,
+    "text": "42 分钟会议，整理成 3 条待办",
+    "sub": "小记 · 示例样片",
+    "trans": "硬切（落在第 4 拍）"
+   },
+   {
+    "id": "S2",
+    "kind": "screen",
+    "beats": 6,
+    "src": [
+     1.4,
+     5.0
+    ],
+    "caps": [
+     [
+      0.2,
+      1.9,
+      "选一场会议"
+     ],
+     [
+      1.9,
+      3.5,
+      "点「一键整理」"
+     ]
+    ],
+    "trans": "跳剪：去掉 2.6 秒等待"
+   },
+   {
+    "id": "S3",
+    "kind": "screen",
+    "beats": 7,
+    "src": [
+     6.6,
+     10.8
+    ],
+    "caps": [
+     [
+      0.6,
+      2.2,
+      "决定、待办、负责人自动分好"
+     ],
+     [
+      2.2,
+      4.1,
+      "一键导出到待办"
+     ]
+    ],
+    "note": [
+     0,
+     1.8,
+     "已剪掉 2.6 秒等待"
+    ],
+    "trans": "硬切"
+   },
+   {
+    "id": "S4",
+    "kind": "end",
+    "beats": 4,
+    "text": "小记",
+    "sub": "虚构产品 · 仅作模板示例",
+    "trans": "淡出"
+   }
+  ]
+ },
+ "timeline": [
+  {
+   "id": "S1",
+   "start": 0.0,
+   "end": 2.4
+  },
+  {
+   "id": "S2",
+   "start": 2.4,
+   "end": 6.0
+  },
+  {
+   "id": "S3",
+   "start": 6.0,
+   "end": 10.2
+  },
+  {
+   "id": "S4",
+   "start": 10.2,
+   "end": 12.6
+  }
+ ],
+ "zoomKeys": {
+  "S2": [
+   {
+    "label": "新版引导评审",
+    "inT": 0.52,
+    "focusT": 0.87,
+    "outT": 2.12,
+    "x": 119,
+    "y": 158
+   },
+   {
+    "label": "一键整理",
+    "inT": 2.22,
+    "focusT": 2.57,
+    "outT": 3.82,
+    "x": 316,
+    "y": 561
+   }
+  ],
+  "S3": [
+   {
+    "label": "导出到待办",
+    "inT": 1.95,
+    "focusT": 2.3,
+    "outT": 3.55,
+    "x": 1100,
+    "y": 334
+   }
+  ]
+ },
+ "renderSec": 6.1,
+ "probe": {
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1280,
+    "height": 720,
+    "avg_frame_rate": "25/1"
+   },
+   {
+    "codec_name": "aac",
+    "avg_frame_rate": "0/0"
+   }
+  ],
+  "format": {
+   "duration": "12.600000",
+   "size": "423168"
+  }
+ },
+ "cuts": [
+  2.4,
+  10.2
+ ],
+ "beatCuts": [
+  2.4,
+  6.0,
+  10.2
+ ],
+ "cutErrMs": [
+  0,
+  3600,
+  0
+ ],
+ "focusHits": [
+  {
+   "shot": "S2",
+   "label": "新版引导评审",
+   "t": 3.49,
+   "rippleXY": [
+    205,
+    266
+   ],
+   "inCenter": false,
+   "errPx": 4
+  },
+  {
+   "shot": "S2",
+   "label": "一键整理",
+   "t": 5.19,
+   "rippleXY": [
+    515,
+    450
+   ],
+   "inCenter": true,
+   "errPx": 22
+  },
+  {
+   "shot": "S3",
+   "label": "导出到待办",
+   "t": 8.52,
+   "rippleXY": [
+    992,
+    360
+   ],
+   "inCenter": true,
+   "errPx": 18
+  }
+ ],
+ "summary": {
+  "durationSec": 12.6,
+  "plannedSec": 12.6,
+  "sizeKB": 413,
+  "renderSec": 6.1,
+  "cutsOnBeat": "2/3",
+  "focusInCenter": "2/3",
+  "focusFound": "3/3",
+  "focusMaxErrPx": 22,
+  "verticalMinTextPx": {
+   "base": 11.4,
+   "focus": 18.6,
+   "landscapeBase": 15,
+   "landscapeFocus": 25.5
+  },
+  "vertical": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 720,
+     "height": 1280
+    },
+    {}
+   ],
+   "format": {
+    "duration": "12.600000",
+    "size": "238639"
+   }
+  }
+ }
+}
