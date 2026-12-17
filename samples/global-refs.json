@@ -1,0 +1,78 @@
+{
+ "checked_at": "2026-12-17",
+ "note": "产品定位与功能来自各产品官网公开页面（检索于 2026-12-17）；价格与套餐未纳入。",
+ "items": [
+  {
+   "name": "Screen Studio",
+   "url": "https://screen.studio",
+   "category": "录屏成片",
+   "tag": "macOS",
+   "what": "自动放大点击、平滑光标、背景与多比例导出，把原始录屏直接变成可发布成片。",
+   "borrow": "先记录光标与点击数据，再二次合成轨迹和缩放；缩放提前量比事后加滤镜更重要。"
+  },
+  {
+   "name": "Tella",
+   "url": "https://www.tella.com/",
+   "category": "录屏成片",
+   "tag": "Web / macOS / Windows",
+   "what": "录屏、摄像头、音频分轨录制；模板、转写剪辑与 4K 导出放进同一个编辑器。",
+   "borrow": "把模板做成可切换的布局和节奏；录错一段可以重录，而不是整支重来。"
+  },
+  {
+   "name": "Arcade",
+   "url": "https://arcade.software/",
+   "category": "交互演示",
+   "tag": "Video + Demo",
+   "what": "从真实产品操作生成带智能缩放和光标引导的演示视频，也能做可点击的交互演示。",
+   "borrow": "交互演示适合深度体验；12.6 秒视频仍是发布页和社媒里摩擦最低的入口。"
+  },
+  {
+   "name": "Supademo",
+   "url": "https://supademo.com/",
+   "category": "交互演示",
+   "tag": "Demo + 4K 录屏",
+   "what": "交互式 demo、4K 录屏与 AI 剪辑放在同一个工作区，支持分支、嵌入和数据追踪。",
+   "borrow": "免费层与模板降低第一次尝试门槛；模板产品只解决「做出一支讲清楚的片子」这一段。"
+  },
+  {
+   "name": "Storylane",
+   "url": "https://www.storylane.io/",
+   "category": "交互演示",
+   "tag": "GTM / Sales",
+   "what": "交互 demo、sandbox 克隆与可转发的 Demo Hub，面向营销和销售团队。",
+   "borrow": "海外产品在卖「演示之后的转化与追踪」；个人和小团队应先卖交付物，不卖大系统。"
+  },
+  {
+   "name": "Navattic",
+   "url": "https://www.navattic.com/",
+   "category": "交互演示",
+   "tag": "No-code",
+   "what": "无代码捕获产品流程，生成可交互 demo、sandbox 与 Demo Hub。",
+   "borrow": "先讲清价值，再展开功能；对应本模板的「第 3 秒先给结果」。"
+  },
+  {
+   "name": "Jitter",
+   "url": "https://jitter.video/",
+   "category": "动效模板",
+   "tag": "Motion",
+   "what": "浏览器里的协作动效工具：模板、自动改尺寸、批量导出视频、GIF 与 Lottie。",
+   "borrow": "模板加批量变体是动效规模化的关键；本模板用一份分镜 JSON 批量出三种比例。"
+  },
+  {
+   "name": "Rotato",
+   "url": "https://rotato.app/",
+   "category": "设备样机",
+   "tag": "3D Mockups",
+   "what": "把 App 或网页设计放进 3D 设备并输出静态或动画样机，支持最高 8K 导出。",
+   "borrow": "设备框能快速建立「这是一个真实产品」的识别；包装服务内容，不堆 3D 特效。"
+  },
+  {
+   "name": "Apple Slides",
+   "url": "https://appleslides.com/",
+   "category": "展示方式",
+   "tag": "Bento Gallery",
+   "what": "把 Apple 发布会幻灯片做成 bento 画廊：深色底、圆角卡片、类别筛选和全屏浏览。",
+   "borrow": "bento 分区让人一眼看到有什么；点开全屏、左右键翻阅，降低长页面的阅读压力。"
+  }
+ ]
+}

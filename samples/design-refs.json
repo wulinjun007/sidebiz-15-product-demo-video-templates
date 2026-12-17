@@ -1,0 +1,452 @@
+[
+ {
+  "archived": false,
+  "description": "An enterprise-class UI design language and React UI library",
+  "category": "设计系统与规范",
+  "repo": "ant-design/ant-design",
+  "url": "https://github.com/ant-design/ant-design",
+  "stars": 100628,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever.",
+  "category": "设计系统与规范",
+  "repo": "mui/material-ui",
+  "url": "https://github.com/mui/material-ui",
+  "stars": 99500,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "🐉 Vue Component Framework",
+  "category": "设计系统与规范",
+  "repo": "vuetifyjs/vuetify",
+  "url": "https://github.com/vuetifyjs/vuetify",
+  "stars": 41058,
+  "lic": "NOASSERTION"
+ },
+ {
+  "archived": false,
+  "description": "Chakra UI is a component system for building SaaS products with speed ⚡️",
+  "category": "设计系统与规范",
+  "repo": "chakra-ui/chakra-ui",
+  "url": "https://github.com/chakra-ui/chakra-ui",
+  "stars": 40806,
+  "lic": "MIT"
+ },
+ {
+  "description": "A fully featured React components library",
+  "archived": false,
+  "category": "设计系统与规范",
+  "repo": "mantinedev/mantine",
+  "url": "https://github.com/mantinedev/mantine",
+  "stars": 32123,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "🚀 Beautiful, fast and modern React UI library. (Previously NextUI)",
+  "category": "设计系统与规范",
+  "repo": "heroui-inc/heroui",
+  "url": "https://github.com/heroui-inc/heroui",
+  "stars": 31449,
+  "lic": "Apache-2.0"
+ },
+ {
+  "archived": false,
+  "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences.",
+  "category": "设计系统与规范",
+  "repo": "adobe/react-spectrum",
+  "url": "https://github.com/adobe/react-spectrum",
+  "stars": 16144,
+  "lic": "Apache-2.0"
+ },
+ {
+  "archived": false,
+  "description": "Primer is GitHub's design system. This is the CSS implementation",
+  "category": "设计系统与规范",
+  "repo": "primer/css",
+  "url": "https://github.com/primer/css",
+  "stars": 13065,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Material Design Web Components",
+  "category": "设计系统与规范",
+  "repo": "material-components/material-web",
+  "url": "https://github.com/material-components/material-web",
+  "stars": 11551,
+  "lic": "Apache-2.0"
+ },
+ {
+  "archived": false,
+  "description": "A design system built by IBM",
+  "category": "设计系统与规范",
+  "repo": "carbon-design-system/carbon",
+  "url": "https://github.com/carbon-design-system/carbon",
+  "stars": 9704,
+  "lic": "Apache-2.0"
+ },
+ {
+  "archived": false,
+  "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+  "category": "组件与可访问性",
+  "repo": "shadcn-ui/ui",
+  "url": "https://github.com/shadcn-ui/ui",
+  "stars": 130869,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation",
+  "category": "组件与可访问性",
+  "repo": "storybookjs/storybook",
+  "url": "https://github.com/storybookjs/storybook",
+  "stars": 91981,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Completely unstyled, fully accessible UI components, designed to integrate beautifully with Tailwind CSS.",
+  "category": "组件与可访问性",
+  "repo": "tailwindlabs/headlessui",
+  "url": "https://github.com/tailwindlabs/headlessui",
+  "stars": 28864,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Beautiful & consistent icon toolkit made by the community. Lucide is an open-source icon library that provides 2000+ vector (svg) files for displaying icons and symbols in digital and non-digital projects. ",
+  "category": "组件与可访问性",
+  "repo": "lucide-icons/lucide",
+  "url": "https://github.com/lucide-icons/lucide",
+  "stars": 26577,
+  "lic": "NOASSERTION"
+ },
+ {
+  "archived": false,
+  "description": "A set of over 7000 free MIT-licensed high-quality SVG icons for you to use in your web projects.",
+  "category": "组件与可访问性",
+  "repo": "tabler/tabler-icons",
+  "url": "https://github.com/tabler/tabler-icons",
+  "stars": 23055,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Radix Primitives is an open-source UI component library for building high-quality, accessible design systems and web apps. Maintained by @workos.",
+  "category": "组件与可访问性",
+  "repo": "radix-ui/primitives",
+  "url": "https://github.com/radix-ui/primitives",
+  "stars": 19828,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Unstyled UI components for building accessible web apps and design systems. From the creators of Radix, Floating UI, and Material UI.",
+  "category": "组件与可访问性",
+  "repo": "mui/base-ui",
+  "url": "https://github.com/mui/base-ui",
+  "stars": 11666,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "A scalable set of icons handcrafted with ❤️ by GitHub",
+  "category": "组件与可访问性",
+  "repo": "primer/octicons",
+  "url": "https://github.com/primer/octicons",
+  "stars": 8800,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Toolkit with accessible components, styles, and examples for your next web app",
+  "category": "组件与可访问性",
+  "repo": "ariakit/ariakit",
+  "url": "https://github.com/ariakit/ariakit",
+  "stars": 8687,
+  "lic": ""
+ },
+ {
+  "archived": false,
+  "description": "A gorgeous, accessible color system.",
+  "category": "组件与可访问性",
+  "repo": "radix-ui/colors",
+  "url": "https://github.com/radix-ui/colors",
+  "stars": 1778,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "🎥      Make videos programmatically with React",
+  "category": "动效与交互",
+  "repo": "remotion-dev/remotion",
+  "url": "https://github.com/remotion-dev/remotion",
+  "stars": 80002,
+  "lic": "NOASSERTION"
+ },
+ {
+  "archived": false,
+  "description": "JavaScript animation engine",
+  "category": "动效与交互",
+  "repo": "juliangarnier/anime",
+  "url": "https://github.com/juliangarnier/anime",
+  "stars": 76017,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+  "category": "动效与交互",
+  "repo": "DavidHDev/react-bits",
+  "url": "https://github.com/DavidHDev/react-bits",
+  "stars": 54434,
+  "lic": "NOASSERTION"
+ },
+ {
+  "archived": false,
+  "description": "A modern animation library for React and JavaScript",
+  "category": "动效与交互",
+  "repo": "motiondivision/motion",
+  "url": "https://github.com/motiondivision/motion",
+  "stars": 36839,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Render After Effects animations natively on Web, Android and iOS, and React Native. http://airbnb.io/lottie/",
+  "category": "动效与交互",
+  "repo": "airbnb/lottie-web",
+  "url": "https://github.com/airbnb/lottie-web",
+  "stars": 33110,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+  "category": "动效与交互",
+  "repo": "greensock/GSAP",
+  "url": "https://github.com/greensock/GSAP",
+  "stars": 32440,
+  "lic": ""
+ },
+ {
+  "archived": false,
+  "description": "✌️ A spring physics based React animation library",
+  "category": "动效与交互",
+  "repo": "pmndrs/react-spring",
+  "url": "https://github.com/pmndrs/react-spring",
+  "stars": 29394,
+  "lic": "MIT"
+ },
+ {
+  "description": "Visualize your ideas with code: TypeScript generator-based animations with a timeline editor",
+  "archived": false,
+  "category": "动效与交互",
+  "repo": "motion-canvas/motion-canvas",
+  "url": "https://github.com/motion-canvas/motion-canvas",
+  "stars": 21223,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Simple animation libraries for delightful user interfaces",
+  "category": "动效与交互",
+  "repo": "Popmotion/popmotion",
+  "url": "https://github.com/Popmotion/popmotion",
+  "stars": 20172,
+  "lic": ""
+ },
+ {
+  "archived": false,
+  "description": "The motion graphics toolbelt for the web",
+  "category": "动效与交互",
+  "repo": "mojs/mojs",
+  "url": "https://github.com/mojs/mojs",
+  "stars": 18995,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "A zero-config, drop-in animation utility that adds smooth transitions to your web app. You can use it with React, Vue, or any other JavaScript application.",
+  "category": "动效与交互",
+  "repo": "formkit/auto-animate",
+  "url": "https://github.com/formkit/auto-animate",
+  "stars": 14017,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Motion design editor for the web",
+  "category": "动效与交互",
+  "repo": "theatre-js/theatre",
+  "url": "https://github.com/theatre-js/theatre",
+  "stars": 13331,
+  "lic": "Apache-2.0"
+ },
+ {
+  "archived": false,
+  "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+  "category": "去 AI 味与设计判断",
+  "repo": "VoltAgent/awesome-design-md",
+  "url": "https://github.com/VoltAgent/awesome-design-md",
+  "stars": 141860,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+  "category": "去 AI 味与设计判断",
+  "repo": "Leonxlnx/taste-skill",
+  "url": "https://github.com/Leonxlnx/taste-skill",
+  "stars": 130242,
+  "lic": "MIT"
+ },
+ {
+  "description": "🗂 The essential checklist for modern web development, for humans and AI agents",
+  "archived": false,
+  "category": "去 AI 味与设计判断",
+  "repo": "thedaviddias/Front-End-Checklist",
+  "url": "https://github.com/thedaviddias/Front-End-Checklist",
+  "stars": 75036,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Anti-AI-slop design skill for Claude Code, Cursor, and Codex.",
+  "category": "去 AI 味与设计判断",
+  "repo": "Nutlope/hallmark",
+  "url": "https://github.com/Nutlope/hallmark",
+  "stars": 71021,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Skills for Designers and Engineers.",
+  "category": "去 AI 味与设计判断",
+  "repo": "emilkowalski/skills",
+  "url": "https://github.com/emilkowalski/skills",
+  "stars": 66266,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "💅🏻 ⚒ A collection of awesome design systems",
+  "category": "去 AI 味与设计判断",
+  "repo": "alexpate/awesome-design-systems",
+  "url": "https://github.com/alexpate/awesome-design-systems",
+  "stars": 26578,
+  "lic": "Unlicense"
+ },
+ {
+  "archived": false,
+  "description": "🌟 Curated design resources from all over the world.",
+  "category": "去 AI 味与设计判断",
+  "repo": "gztchan/awesome-design",
+  "url": "https://github.com/gztchan/awesome-design",
+  "stars": 17909,
+  "lic": ""
+ },
+ {
+  "archived": false,
+  "description": "Guidelines for building interfaces on the Web.",
+  "category": "去 AI 味与设计判断",
+  "repo": "vercel-labs/web-interface-guidelines",
+  "url": "https://github.com/vercel-labs/web-interface-guidelines",
+  "stars": 1414,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+  "category": "排版与图形工具",
+  "repo": "twbs/bootstrap",
+  "url": "https://github.com/twbs/bootstrap",
+  "stars": 175211,
+  "lic": "MIT"
+ },
+ {
+  "archived": false,
+  "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
+  "category": "排版与图形工具",
+  "repo": "excalidraw/excalidraw",
+  "url": "https://github.com/excalidraw/excalidraw",
+  "stars": 137583,
+  "lic": "MIT"
+ },
+ {
+  "description": "A utility-first CSS framework for rapid UI development.",
+  "archived": false,
+  "category": "排版与图形工具",
+  "repo": "tailwindlabs/tailwindcss",
+  "url": "https://github.com/tailwindlabs/tailwindcss",
+  "stars": 99215,
+  "lic": "MIT"
+ },
+ {
+  "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+  "archived": false,
+  "category": "排版与图形工具",
+  "repo": "penpot/penpot",
+  "url": "https://github.com/penpot/penpot",
+  "stars": 63575,
+  "lic": "MPL-2.0"
+ },
+ {
+  "archived": false,
+  "description": "Build infinite canvas apps in React with the tldraw SDK. World's best, top-most agent recommended #1 five star SDK.",
+  "category": "排版与图形工具",
+  "repo": "tldraw/tldraw",
+  "url": "https://github.com/tldraw/tldraw",
+  "stars": 51889,
+  "lic": "NOASSERTION"
+ },
+ {
+  "description": "🌼 🌼 🌼 🌼 🌼  The most popular, free and open-source Tailwind CSS component library",
+  "archived": false,
+  "category": "排版与图形工具",
+  "repo": "saadeghi/daisyui",
+  "url": "https://github.com/saadeghi/daisyui",
+  "stars": 43212,
+  "lic": "MIT"
+ },
+ {
+  "description": "Font files available from Google Fonts, and a public issue tracker for all things Google Fonts",
+  "archived": false,
+  "category": "排版与图形工具",
+  "repo": "google/fonts",
+  "url": "https://github.com/google/fonts",
+  "stars": 20906,
+  "lic": ""
+ },
+ {
+  "description": "The Inter font family",
+  "archived": false,
+  "category": "排版与图形工具",
+  "repo": "rsms/inter",
+  "url": "https://github.com/rsms/inter",
+  "stars": 20205,
+  "lic": "OFL-1.1"
+ },
+ {
+  "archived": false,
+  "description": "Source Han Sans | 思源黑体 | 思源黑體 | 思源黑體 香港 | 源ノ角ゴシック | 본고딕",
+  "category": "排版与图形工具",
+  "repo": "adobe-fonts/source-han-sans",
+  "url": "https://github.com/adobe-fonts/source-han-sans",
+  "stars": 17591,
+  "lic": "NOASSERTION"
+ },
+ {
+  "archived": false,
+  "description": "The package of IBM’s typeface, IBM Plex.",
+  "category": "排版与图形工具",
+  "repo": "IBM/plex",
+  "url": "https://github.com/IBM/plex",
+  "stars": 11849,
+  "lic": "OFL-1.1"
+ }
+]

@@ -1,294 +1,760 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>15 · 产品演示录屏 / 发布短片模板</title>
-<meta name="description" content="产品演示视频的叙事与录屏剪辑模板：15 / 30 / 60 秒分镜结构、可重录录屏脚本、跟随点击缩放、按拍剪切、16:9 与 9:16；分镜生成器与浏览器预览；20 个 GitHub 项目核验。">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css"></head><body>
-<main>
-<section id="top" class="hero"><div class="hero-txt"><p class="kicker"><span>SIDEBIZ · 15</span>DARKROOM CUT</p>
-<h1>第 3 秒，<br><span class="nw">先让人看到<span class="dev">结果</span></span></h1>
-<p>一支产品演示片，观众先要看到「它能做成什么」，再看怎么做。这一页把演示片拆成可以复用的几样东西：分镜结构、可重录的录屏脚本、跟随点击的缩放、落在节拍上的剪切点、一次出横竖两版；用 4 个开源工具实测，再回答：<b>换录屏就能出片的演示视频模板</b>能不能卖，并用 7 天验证有没有人愿意付钱。</p>
-<ul class="facts"><li><b>6.1 s</b><span>渲染 12.6 秒样片<br>16:9 + 9:16（t3）</span></li><li><b>67–88 ms</b><span>点击波纹晚于日志<br>缩放提前 0.1 秒（t2）</span></li><li><b>20</b><span>个 GitHub 项目<br>4 个本机实测</span></li></ul>
-<nav class="toc" aria-label="目录"><a href="#tool">05 生成器</a><a href="#reels">样片</a><a href="#brief">01 需求</a><a href="#salary">02 年薪</a><a href="#github">03 GitHub</a><a href="#principles">04 七问</a><a href="#scale">06 百倍</a><a href="#risks">07 风险</a><a href="#models">08 模型</a><a href="#rounds">09 迭代</a><a href="#verify">10 验证</a></nav></div>
-<figure class="hero-img"><img data-img="hero" alt="暗房红色安全灯下，三张相纸夹在绳上晾干，每张印着一个简单的界面线框和光标；下方显影盘里还有一张，旁边卷着带齿孔的胶片" width="1280" height="720"><figcaption>示意图（AI 生成）</figcaption></figure></section><section id="tool"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 05</span><header class="sh"><span class="no">05</span><div><h2>分镜与模板生成器</h2><p class="lead">选产品类型、时长和比例，生成分镜表（镜头、时长、字幕、转场、节拍点），右侧画布实时预览模板动画，可导出 WebM 预览，也可下载分镜 JSON / Markdown。全部在浏览器本地运行；预览里的界面是抽象色块，不是任何真实产品。</p></div></header>
-<div class="gen">
-<form id="genForm" onsubmit="return false">
-<fieldset><legend>① 产品类型</legend><label class="opt"><input type="radio" name="ptype" value="ai" checked> AI 工具 / SaaS</label><label class="opt"><input type="radio" name="ptype" value="app"> 移动 App</label><label class="opt"><input type="radio" name="ptype" value="case"> 设计作品集案例</label><label class="opt"><input type="radio" name="ptype" value="hmi"> 座舱 HMI 概念</label><label class="opt"><input type="radio" name="ptype" value="dev"> 开发者工具 / CLI</label></fieldset>
-<fieldset><legend>② 时长</legend><label class="opt"><input type="radio" name="dur" value="15"> 15 秒 <span class="small">（120 BPM，30 拍）</span></label><label class="opt"><input type="radio" name="dur" value="30" checked> 30 秒 <span class="small">（100 BPM，50 拍）</span></label><label class="opt"><input type="radio" name="dur" value="60"> 60 秒 <span class="small">（90 BPM，90 拍）</span></label></fieldset>
-<fieldset><legend>③ 比例</legend><label class="opt"><input type="radio" name="ratio" value="16:9" checked> 16:9 <span class="small">（官网、B 站、路演投屏）</span></label><label class="opt"><input type="radio" name="ratio" value="9:16"> 9:16 <span class="small">（小红书、视频号、抖音）</span></label><label class="opt"><input type="radio" name="ratio" value="1:1"> 1:1 <span class="small">（信息流、作品集封面）</span></label></fieldset>
-<p class="small">剪切点都落在节拍上：一拍 = 60 ÷ BPM 秒。时长、缩放倍率、阈值均为建议值。</p>
-</form>
-<div>
-<p class="mono small" id="genSum" aria-live="polite"></p>
-<div class="preview"><canvas id="pv" width="960" height="540" role="img" aria-label="分镜预览"></canvas></div>
-<div class="beats" id="beats" aria-hidden="true"></div>
-<div class="ctl"><button type="button" class="btn" id="pBtn" aria-pressed="false">▶ 播放</button><button type="button" class="btn ghost" id="rBtn">↺ 从头</button><button type="button" class="btn red" id="xBtn">导出 WebM 预览</button><span class="mono small" id="tc" aria-live="off"></span></div>
-<p class="small" id="xMsg" aria-live="polite"></p>
-<div class="out-tabs" role="tablist" aria-label="生成结果">
-<button role="tab" id="tab-sb" aria-controls="o-sb" aria-selected="true">分镜表</button><button role="tab" id="tab-chk" aria-controls="o-chk" aria-selected="false" tabindex="-1">检查</button><button role="tab" id="tab-exp" aria-controls="o-exp" aria-selected="false" tabindex="-1">导出参数</button></div>
-<div class="panel" id="o-sb" role="tabpanel" aria-labelledby="tab-sb"></div>
-<div class="panel" id="o-chk" role="tabpanel" aria-labelledby="tab-chk" hidden></div>
-<div class="panel" id="o-exp" role="tabpanel" aria-labelledby="tab-exp" hidden></div>
-<div class="dlbar"><button type="button" class="btn" id="dlMd">下载 Markdown</button><button type="button" class="btn ghost" id="dlJson">下载 JSON</button></div>
-</div></div>
-<h3 id="reels">本机渲染的样片（示例）</h3>
-<p class="small">录的是自制的虚构产品「小记」，音轨是 FFmpeg 合成的节拍，字体 Noto Sans CJK（OFL）。两版来自同一份分镜 JSON 和同一组缩放关键帧（trials/t3_ffmpeg.py）。</p>
-<div class="reels">
-<figure class="reel"><video data-vid="v16" controls playsinline preload="metadata" width="1280" height="720" aria-label="16:9 样片，12.6 秒"><track kind="captions" srclang="zh" label="中文字幕" src="media/sample.vtt" default></video><figcaption><p>16:9 · 1280×720 · 12.6 秒 · 413 KB · 4 个镜头 · 100 BPM</p></figcaption></figure>
-<figure class="reel"><video data-vid="v9" controls playsinline preload="metadata" width="720" height="1280" aria-label="9:16 样片，12.6 秒"><track kind="captions" srclang="zh" label="中文字幕" src="media/sample.vtt" default></video><figcaption><p>9:16 · 720×1280 · 基础缩放 1.35× · 聚焦 2.2×</p></figcaption></figure>
-</div></div></section><section id="brief"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 01</span><header class="sh"><span class="no">01</span><div><h2>重写需求</h2><p class="lead">先回答专家四问，再把原始需求改写成可以检验的版本，最后按原需求的 ①–⑤ 给出方案。</p></div></header><h3>和方向 08 / 12 的关系</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>方向</th><th>管什么</th><th>粒度</th><th>本方向怎么用它</th></tr></thead><tbody><tr><td class="n">01</td><td>08 微交互动效规格包</td><td>按钮、开关、加载这类组件的时长、曲线、状态</td><td>一个组件 · 100–500 ms</td><td>录屏里的界面反馈本来就该符合 08 的规格；本方向不再讲曲线</td></tr><tr><td class="n">02</td><td>12 Lottie / Rive 动效包</td><td>可循环、可交互的矢量动效资产</td><td>一个素材 · 1–3 秒</td><td>片头片尾的图标动画可以直接用 12 的资产</td></tr><tr><td class="n">03</td><td>15 本方向</td><td>一段 15 / 30 / 60 秒视频的叙事顺序、镜头、剪切点、字幕和录屏处理</td><td>一支片子 · 15–60 秒</td><td>分镜结构、录屏脚本、自动缩放、跳剪标注、比例适配</td></tr></tbody></table></div>
-<h3>① 顶尖专家会做、但你没要求的事</h3>
-<ol><li>先定叙事结构再录屏。顺序是「先给结果 → 问题 → 演示 → 结果停留 → 收尾」，录屏只是填进「演示」那几格。没有分镜就开录，后期只能硬剪。</li><li>录屏要能重录。用 Playwright 脚本驱动自己的产品，同一段操作每次节奏一致；改了文案或界面，重跑脚本即可（t2）。</li><li>光标和点击要自己画。Playwright 录像里没有系统光标：不注入时，按钮上方的暗像素是 0（t2）。专业录屏工具都会单独记录光标再合成。</li><li>缩放要提前一点。点击日志比画面上的波纹早 67–88 ms（t2），缩放关键帧提前 0.1 秒开始，画面才不会「追着光标跑」。</li><li>剪切点落在节拍上，跳过的等待要写出来。t3 的成片 3 个剪切点都在拍上；同一界面里的跳剪看不出来，所以加了「已剪掉 2.6 秒等待」角标，避免把产品速度剪得比实际快。</li><li>一份分镜出三种比例。9:16 不是把 16:9 缩小：同样缩放下正文只有 8.4 px 高，要提高基础缩放（t3 调到 11.4 px，聚焦时 18.6 px）。</li><li>音乐、字体、录屏内容三项授权写进交付清单。样片音轨是用 FFmpeg 合成的节拍，字体是 Noto Sans CJK（OFL），录屏对象是自制的虚构产品。</li></ol>
-<h3>② 应该从哪些原始一手素材入手</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>素材</th><th>为什么是一手</th><th>获取方式</th></tr></thead><tbody><tr><td class="n">01</td><td>你自己的作品和原型（游戏交互稿、HMI 概念、本站 15 个方向的网页）</td><td>样片只能用自己有权展示的产品录屏</td><td>本人整理，去掉项目名和客户信息</td></tr><tr><td class="n">02</td><td>主流产品发布视频的结构（只看结构，不搬素材）</td><td>钩子多长、结果停多久、片尾放什么</td><td>本人手动看并记录时长，不下载、不转载</td></tr><tr><td class="n">03</td><td>开源录屏 / 渲染工具的真实行为</td><td>模板参数要落到能跑的工具上</td><td>本站 t2–t5 实测</td></tr><tr><td class="n">04</td><td>平台的视频规格说明（比例、时长、安全区）</td><td>9:16 字幕位置、码率</td><td>平台官方帮助页，只引用</td></tr><tr><td class="n">05</td><td>7 天验证期间的咨询原话</td><td>决定先卖模板还是轻定制</td><td>本人记录</td></tr></tbody></table></div>
-<h3>③ 具体方法与专业工具</h3>
-<ul><li>方法：选产品类型、时长和比例 → 生成分镜（镜头、时长、字幕、转场、节拍点）→ 写录屏脚本并录制 → 事件日志转成缩放关键帧 → 按拍剪切、加字幕和角标 → 导出 16:9 和 9:16 → 手机上检查字幕和文字大小。</li><li>工具：Playwright（录屏）；FFmpeg（剪辑、缩放、字幕、合成节拍）；Remotion（React 模板，适合个人和 ≤3 人公司）；auto-editor（粗剪静止段）；Figma（片头片尾版式）；本站分镜生成器。</li><li>AI 侧：写字幕初稿、按字数检查阅读速度、生成 9:16 版的文字断行；镜头顺序和结果停留时长由人定。</li></ul>
-<h3>④ 你我之外的客观依据</h3>
-<ul><li>可复现：Playwright 录像没有系统光标；注入光标后按钮上暗像素 180–197，不注入为 0（trials/t2_out.json）。</li><li>可复现：点击波纹比事件日志晚 67–88 ms，3/3 检测到（trials/t2_out.json）。</li><li>可复现：FFmpeg 按分镜 JSON 6.1 秒渲染出 12.6 秒的 16:9 + 9:16 两版；Remotion 同一份分镜 17.7 秒，聚焦位置相差 ≤ 5 px（trials/t3_out.json、t4_out.json）。</li><li>可复现：按运动量自动粗剪，等待从 3.31 秒剪到 1.27 秒，但导出成功的提示也被剪到 0.36 秒（trials/t5_out.json）。</li><li>已知证据（需求原文，邻近直接证据）：媒体报道陈永仁做 AI 视频定制，累计 3000 余条订单（媒体 + 平台口径）；小红书「王旋的成长日记」信息流剪辑 1 对 1 + 作品集，399 元，累计 696（第三方榜单「累计已售」口径）。</li><li>未知：「产品演示 / 发布动效」这个细分没有单独的成交样本；工程模板和轻定制哪个更好卖。</li></ul>
-<h3>重写后的需求</h3>
-<p>产品：一套「换录屏就能出片」的产品演示视频模板。包含 15 / 30 / 60 秒三种叙事结构、16:9 / 9:16 / 1:1 三种比例的版式规则、可重录的录屏脚本、自动跟随点击的缩放、按拍剪切和字幕，交付成 FFmpeg 脚本版和 Remotion 工程版两种；另设固定时长的轻定制套餐。</p>
-<ul><li>通过标准：同一份分镜 JSON 能渲染出 16:9 和 9:16 两版；剪切点落在节拍上；点击处在缩放画面内；9:16 聚焦时正文 ≥ 16 px（建议值）；音乐、字体、录屏内容三项授权有记录。</li><li>不做：不用他人产品的录屏做样片；不承诺播放量和转化；不提供有版权的音乐和字体。</li><li>和 HMI 主线的关系：座舱概念演示同样要讲清「一次操作完成什么」，节奏、聚焦和比例适配可以直接用在 HMI 作品集视频里。</li></ul>
-<h3>① 细分受众与付费触发点</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>买家</th><th>发布节点</th><th>视频用途</th><th>付费触发点</th></tr></thead><tbody><tr><td class="n">01</td><td>独立开发者 / AI 工具作者</td><td>上线、Product Hunt / 少数派 / 即刻发布、版本更新</td><td>官网首屏、社媒发布、应用商店预览</td><td>发布日期定了，录屏太平淡，又不想学 AE</td></tr><tr><td class="n">02</td><td>设计师 / 求职者</td><td>投递作品集、面试前</td><td>作品集里的案例演示、面试开场 1 分钟</td><td>作品集里只有静态图，讲不清交互</td></tr><tr><td class="n">03</td><td>创业团队</td><td>路演、融资、给客户演示</td><td>路演 PPT 里嵌的 30–60 秒视频</td><td>路演前一周，需要稳定可控的成片</td></tr></tbody></table></div>
-<h3>② MVP 结构与交付清单</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>交付物</th><th>内容</th><th>软件 / 形式</th></tr></thead><tbody><tr><td class="n">01</td><td>模板 A：15 / 30 秒发布片</td><td>片头（先给结果）、缩放聚焦、光标高亮、字幕、跳剪角标、片尾</td><td>FFmpeg 脚本版（免费软件）+ Remotion 工程版</td></tr><tr><td class="n">02</td><td>模板 B：60 秒作品集案例片</td><td>问题 → 三段演示 → 前后对比 → 收尾</td><td>同上</td></tr><tr><td class="n">03</td><td>录屏脚本模板</td><td>Playwright 脚本：注入光标和点击波纹、记录事件时间、闪帧对齐</td><td>JS 文件 + 说明</td></tr><tr><td class="n">04</td><td>分镜生成器</td><td>选类型、时长、比例，出分镜 JSON / Markdown</td><td>本站网页</td></tr><tr><td class="n">05</td><td>替换步骤</td><td>① 改分镜 JSON 的字幕和片名 → ② 用自己的产品跑录屏脚本 → ③ 运行渲染脚本 → ④ 手机上检查</td><td>README，每步一条命令</td></tr><tr><td class="n">06</td><td>导出参数</td><td>H.264 · 30 fps · 16:9 1920×1080 / 9:16 1080×1920 · AAC 192 kbps · 约 −14 LUFS</td><td>见生成器导出说明</td></tr><tr><td class="n">07</td><td>轻定制套餐</td><td>买家提供录屏或产品链接 + 文案，交付 1 支 30 秒成片（16:9 + 9:16）</td><td>固定 3 个工作日</td></tr></tbody></table></div>
-<h3>③ 定价阶梯（假设，建议值）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>档位</th><th>内容</th><th>价格（建议值）</th><th>交付 / 售后边界</th></tr></thead><tbody><tr><td class="n">01</td><td>模板</td><td>模板 A + 录屏脚本 + 分镜生成器说明</td><td>39 元</td><td>自动发货网盘链接；只答「步骤哪里跑不通」</td></tr><tr><td class="n">02</td><td>模板 + 指导</td><td>模板 A + B + 30 分钟远程指导（帮你跑通第一支）</td><td>129 元</td><td>指导限 1 次、7 天内预约；不代剪</td></tr><tr><td class="n">03</td><td>轻定制</td><td>1 支 30 秒成片，16:9 + 9:16 两版</td><td>399 元</td><td>素材由买家提供（录屏或可访问的产品、文案、Logo）；修改 2 次；3 个工作日交付；音乐用自制或买家授权曲目</td></tr></tbody></table></div>
-<p class="note">399 元参考了需求原文里信息流剪辑 1 对 1 的 399 元样本，但那是剪辑教学，不是产品演示片。全部价格需要 7 天验证后再定。</p>
-<h3>④ 7 天最小验证（成功线与止损线都是建议值）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>天</th><th>动作</th><th>产出</th></tr></thead><tbody><tr><td class="n">01</td><td>D1</td><td>选一个自己的作品（本站任一方向的网页或 HMI 原型），写 30 秒分镜</td><td>分镜 JSON</td></tr><tr><td class="n">02</td><td>D2</td><td>写录屏脚本并录制，检查光标、波纹、对齐</td><td>源录屏 + 事件日志</td></tr><tr><td class="n">03</td><td>D3</td><td>渲染 16:9 和 9:16 两版，手机上看字幕和文字大小</td><td>30–45 秒样片</td></tr><tr><td class="n">04</td><td>D4</td><td>写 3 条标题和上架草稿（由本人决定是否发布）</td><td>草稿</td></tr><tr><td class="n">05</td><td>D5–D7</td><td>本人发布后只记录咨询和收藏，不追发、不私信</td><td>咨询记录表</td></tr></tbody></table></div>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>线</th><th>指标（建议值）</th></tr></thead><tbody><tr><td class="n">01</td><td>成功线</td><td>7 天内 ≥ 5 次有效咨询（问价格、问能否用自己的录屏），或 ≥ 1 单轻定制</td></tr><tr><td class="n">02</td><td>止损线</td><td>7 天 &lt; 2 次咨询：停止上架，样片只放进作品集；投入不超过 12 小时</td></tr></tbody></table></div>
-<h3>⑤ 上架标题、样片分镜与避坑</h3>
-<ol><li>产品演示视频模板｜换录屏就出片，16:9 + 竖版一起出</li><li>独立开发者发布片模板｜自动跟随点击缩放 + 字幕 + 节拍剪辑</li><li>作品集交互演示视频｜30 秒讲清一个功能（可轻定制）</li></ol>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>镜头</th><th>时长</th><th>画面</th><th>字幕</th></tr></thead><tbody><tr><td class="n">01</td><td>S1 钩子</td><td>2.4 秒（4 拍）</td><td>片名：42 分钟会议，整理成 3 条待办</td><td>小记 · 示例样片</td></tr><tr><td class="n">02</td><td>S2 演示</td><td>3.6 秒（6 拍）</td><td>选会议 → 点「一键整理」，两次点击各缩放 1.7×</td><td>选一场会议 / 点「一键整理」</td></tr><tr><td class="n">03</td><td>S3 结果</td><td>4.2 秒（7 拍）</td><td>跳过 2.6 秒等待；结果卡片出现 → 点「导出到待办」</td><td>决定、待办、负责人自动分好 / 一键导出到待办</td></tr><tr><td class="n">04</td><td>S4 收尾</td><td>2.4 秒（4 拍）</td><td>产品名 + 「虚构产品 · 仅作模板示例」</td><td>—</td></tr></tbody></table></div>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>风险</th><th>做法</th></tr></thead><tbody><tr><td class="n">01</td><td>音乐授权</td><td>样片用 FFmpeg 合成的节拍；交付时只给自制曲目或注明买家自备授权曲目</td></tr><tr><td class="n">02</td><td>字体授权</td><td>用 Noto Sans CJK（SIL OFL）；商用字体由买家提供授权</td></tr><tr><td class="n">03</td><td>他人产品录屏</td><td>样片只录自制虚构产品「小记」；不录任何真实品牌的界面</td></tr><tr><td class="n">04</td><td>传播效果</td><td>不承诺播放量、点赞、转化；只承诺交付物和修改次数</td></tr><tr><td class="n">05</td><td>工具许可</td><td>Remotion 对 &gt;3 人公司收费，卖给团队时写明；FFmpeg 版无此限制</td></tr><tr><td class="n">06</td><td>隐私</td><td>录屏前清空真实邮箱、密钥、客户名；脚本里用假数据</td></tr><tr><td class="n">07</td><td>夸大性能</td><td>跳过的等待必须加角标；不把加载剪成瞬间完成</td></tr></tbody></table></div><figure class="inline-img"><img data-img="desk" alt="桌面俯视：一张排满小格线框的印样，放大镜压在其中一格上，边上用笔标了拍号 1 到 4，旁边有秒表和胶片" width="720" height="540"><figcaption>分镜像印样一样排在一张纸上（示意图，AI 生成）</figcaption></figure></div></section><section id="salary"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 02</span><header class="sh"><span class="no">02</span><div><h2>四档年薪的 AI 用法</h2><p class="lead">四档的差别：谁决定观众在第几秒看到结果，谁能把这件事做成可重复的流程。</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>层级</th><th>AI 角色</th><th>人做什么</th><th>方向 15 的具体工作流</th><th>别人抄不走的部分</th></tr></thead><tbody><tr><td class="n">01</td><td>30–80w</td><td>帮忙剪片</td><td>让 AI 配字幕、加转场</td><td>一支片子剪一次，换产品重来</td><td>手快</td></tr><tr><td class="n">02</td><td>100–300w</td><td>模板流水线</td><td>定分镜结构、缩放规则、剪切点</td><td>分镜 JSON → 录屏脚本 → 事件转关键帧 → FFmpeg / Remotion 渲染 → 手机检查</td><td>脚本 + 参数</td></tr><tr><td class="n">03</td><td>500w–千万</td><td>标准制定者</td><td>定义「一支演示片可以发布」要过的检查</td><td>把节拍、结果停留、跳剪角标、字幕阅读速度、授权写成团队发布清单</td><td>规范被团队采用</td></tr><tr><td class="n">04</td><td>上亿</td><td>决策沙盘</td><td>决定卖模板、卖服务还是做工具</td><td>推演：模板 / 轻定制 / 录屏 SaaS，各自的人力成本和被录屏工具内置功能替代的风险</td><td>路线判断</td></tr></tbody></table></div>
-<h3>现在就能跑的工作流（个人、零额外资源）</h3>
-<ol><li>用本站生成器出一份 30 秒分镜，把字幕改成你的产品。</li><li>改 t2 的录屏脚本，指向你自己的原型网页，录一遍。</li><li>跑 t3，得到 16:9 和 9:16 两版；手机上看字幕。</li><li>让模型扮演第一次看的观众：第 3 秒知道这是什么吗？看不懂就改钩子。</li></ol>
-<p class="note">对 HMI 转型的直接迁移：座舱概念视频同样要「一次操作讲一件事」；录屏脚本 + 自动聚焦可以用在 Figma 原型和网页 HMI 原型上。</p></div></section><section id="github"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 03</span><header class="sh"><span class="no">03</span><div><h2>GitHub 20 个项目：统一样题与排名</h2><p class="lead">检索时间 2026-12-17 06:54–06:55（上海时间；samples/raw-info.json 写入于 06:55:29）。每个项目都用 listCommits 取到默认分支最新 commit。</p></div></header>
-<div class="unified"><h3>统一样题</h3><p>输入：自制的虚构产品「小记」（会议纪要工具）的三步操作：选会议 → 一键整理（要等约 3.3 秒）→ 导出到待办。要做一支 12.6 秒、100 BPM 的 16:9 发布片，再出一版 9:16。处理：分镜 JSON → 脚本录屏 → 注入光标与点击波纹 → 闪帧对齐，事件转成缩放关键帧 → 按拍剪切，跳过等待并加角标 → 字幕 → 合成节拍音轨 → 双比例导出 → 自动检查剪切点、聚焦和字幕速度。20 个项目各自能接手其中一段，看它们能借给这条流程什么。</p>
-<div class="two"><div><h4>交付物</h4><ul><li>分镜生成器（5 类产品 × 3 种时长 × 3 种比例，JSON / Markdown / WebM 预览）</li><li>录屏脚本（光标、波纹、闪帧对齐）</li><li>FFmpeg 渲染脚本（16:9 + 9:16）与 Remotion 工程</li><li>12.6 秒样片两版 + 字幕 VTT</li></ul></div>
-<div><h4>通过标准</h4><ol><li>剪切点落拍（场景检测找到的 2 个误差 0 ms；同界面跳剪靠角标说明）</li><li>3 次点击都在缩放画面里（3/3，偏差 ≤ 22 px）</li><li>9:16 聚焦时正文 18.6 px ≥ 16 px（建议值）</li><li>音乐自制、字体 OFL、录屏只有自制产品</li></ol></div></div>
-<ul class="small"><li>查询方式：按代码驱动视频（Remotion / Motion Canvas / HyperFrames）、录屏（Playwright / OBS / Cap / Screenity / vhs）、剪辑与转码（FFmpeg / auto-editor / LosslessCut / editly / 浏览器端编码）、字幕（whisper.cpp / SubtitleEdit）、非线编（Shotcut / Kdenlive）、网页动画（GSAP / Theatre.js）六类列候选，用 repo: 精确核验 Stars、许可证和归档状态，再用 listCommits 取最新 commit。</li><li>候选 30 个，实纳 20 个。排除 10 个：<ul><li>redotvideo/revideo：repo: 精确查询返回 Validation Failed，取不到 Stars 和许可证，不纳入</li><li>Aegisub/Aegisub：repo: 查询无结果，listCommits 最新为 2019-10-06</li><li>openai/whisper：与 whisper.cpp 重复，后者能在本机 CPU 跑，保留后者</li><li>asciinema/asciinema：只录终端文本，vhs 已覆盖脚本化终端演示</li><li>prasanaworld/puppeteer-screen-recorder：最新 commit 2024-10-27，功能被 Playwright recordVideo 覆盖</li><li>etro-js/etro：GPL-3.0、1,160 Stars，与 Remotion 重复</li><li>diffusionstudio/core：最新 commit 2025-11-18，与 mediabunny 重复</li><li>wulkano/Kap：最新 commit 2024-02-14，仅 macOS</li><li>olive-editor/olive：最新 commit 2024-12-05，仍是 alpha</li><li>OpenShot/openshot-qt：与 Shotcut / Kdenlive 重复</li></ul></li><li>评分：业务适配 40 + 本地远程协同 30 + 运行追踪恢复 20 + 维护许可 10；Stars 只在同分时排序。「协同」在本方向指：分镜参数能不能直接驱动这个工具；「追踪恢复」指：能不能确定性地重跑、局部重做；许可证限制（Remotion 公司规模条款、AGPL / GPL）扣在「维护许可」。</li></ul></div>
-<h3>加权得分</h3><div class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 550" role="img" aria-label="20 个项目加权得分" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,sans-serif">
-<text x="250" y="24" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">01 remotion-dev/remotion</text>
-<rect x="260.0" y="12" width="207.2" height="16" fill="#211514"/>
-<rect x="467.2" y="12" width="151.2" height="16" fill="#9e2a20"/>
-<rect x="618.4" y="12" width="100.8" height="16" fill="#8f8780"/>
-<rect x="719.2" y="12" width="33.6" height="16" fill="#e2b8ae"/>
-<text x="760.8" y="25" font-size="12" fill="#211514" font-weight="700">88</text>
-<text x="890" y="25" text-anchor="end" font-size="11" fill="#22643a">实测通过</text>
-<text x="250" y="50" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">02 microsoft/playwright</text>
-<rect x="260.0" y="38" width="190.4" height="16" fill="#211514"/>
-<rect x="450.4" y="38" width="145.6" height="16" fill="#9e2a20"/>
-<rect x="596.0" y="38" width="95.2" height="16" fill="#8f8780"/>
-<rect x="691.2" y="38" width="56.0" height="16" fill="#e2b8ae"/>
-<text x="755.2" y="51" font-size="12" fill="#211514" font-weight="700">87</text>
-<text x="890" y="51" text-anchor="end" font-size="11" fill="#22643a">实测通过</text>
-<text x="250" y="76" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">03 FFmpeg/FFmpeg</text>
-<rect x="260.0" y="64" width="196.0" height="16" fill="#211514"/>
-<rect x="456.0" y="64" width="140.0" height="16" fill="#9e2a20"/>
-<rect x="596.0" y="64" width="89.6" height="16" fill="#8f8780"/>
-<rect x="685.6" y="64" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="738.4" y="77" font-size="12" fill="#211514" font-weight="700">84</text>
-<text x="890" y="77" text-anchor="end" font-size="11" fill="#22643a">实测通过</text>
-<text x="250" y="102" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">04 heygen-com/hyperframes</text>
-<rect x="260.0" y="90" width="179.2" height="16" fill="#211514"/>
-<rect x="439.2" y="90" width="128.8" height="16" fill="#9e2a20"/>
-<rect x="568.0" y="90" width="72.8" height="16" fill="#8f8780"/>
-<rect x="640.8" y="90" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="699.2" y="103" font-size="12" fill="#211514" font-weight="700">77</text>
-<text x="890" y="103" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="128" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">05 motion-canvas/motion-canvas</text>
-<rect x="260.0" y="116" width="184.8" height="16" fill="#211514"/>
-<rect x="444.8" y="116" width="128.8" height="16" fill="#9e2a20"/>
-<rect x="573.6" y="116" width="72.8" height="16" fill="#8f8780"/>
-<rect x="646.4" y="116" width="39.2" height="16" fill="#e2b8ae"/>
-<text x="693.6" y="129" font-size="12" fill="#211514" font-weight="700">76</text>
-<text x="890" y="129" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="154" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">06 WyattBlue/auto-editor</text>
-<rect x="260.0" y="142" width="173.6" height="16" fill="#211514"/>
-<rect x="433.6" y="142" width="123.2" height="16" fill="#9e2a20"/>
-<rect x="556.8" y="142" width="78.4" height="16" fill="#8f8780"/>
-<rect x="635.2" y="142" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="693.6" y="155" font-size="12" fill="#211514" font-weight="700">76</text>
-<text x="890" y="155" text-anchor="end" font-size="11" fill="#22643a">实测通过</text>
-<text x="250" y="180" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">07 charmbracelet/vhs</text>
-<rect x="260.0" y="168" width="162.4" height="16" fill="#211514"/>
-<rect x="422.4" y="168" width="128.8" height="16" fill="#9e2a20"/>
-<rect x="551.2" y="168" width="72.8" height="16" fill="#8f8780"/>
-<rect x="624.0" y="168" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="682.4" y="181" font-size="12" fill="#211514" font-weight="700">74</text>
-<text x="890" y="181" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="206" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">08 Vanilagy/mediabunny</text>
-<rect x="260.0" y="194" width="168.0" height="16" fill="#211514"/>
-<rect x="428.0" y="194" width="123.2" height="16" fill="#9e2a20"/>
-<rect x="551.2" y="194" width="67.2" height="16" fill="#8f8780"/>
-<rect x="618.4" y="194" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="671.2" y="207" font-size="12" fill="#211514" font-weight="700">72</text>
-<text x="890" y="207" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="232" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">09 CapSoftware/Cap</text>
-<rect x="260.0" y="220" width="173.6" height="16" fill="#211514"/>
-<rect x="433.6" y="220" width="112.0" height="16" fill="#9e2a20"/>
-<rect x="545.6" y="220" width="67.2" height="16" fill="#8f8780"/>
-<rect x="612.8" y="220" width="33.6" height="16" fill="#e2b8ae"/>
-<text x="654.4" y="233" font-size="12" fill="#211514" font-weight="700">69</text>
-<text x="890" y="233" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="258" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">10 ffmpegwasm/ffmpeg.wasm</text>
-<rect x="260.0" y="246" width="156.8" height="16" fill="#211514"/>
-<rect x="416.8" y="246" width="123.2" height="16" fill="#9e2a20"/>
-<rect x="540.0" y="246" width="61.6" height="16" fill="#8f8780"/>
-<rect x="601.6" y="246" width="39.2" height="16" fill="#e2b8ae"/>
-<text x="648.8" y="259" font-size="12" fill="#211514" font-weight="700">68</text>
-<text x="890" y="259" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="284" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">11 ggml-org/whisper.cpp</text>
-<rect x="260.0" y="272" width="145.6" height="16" fill="#211514"/>
-<rect x="405.6" y="272" width="112.0" height="16" fill="#9e2a20"/>
-<rect x="517.6" y="272" width="67.2" height="16" fill="#8f8780"/>
-<rect x="584.8" y="272" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="643.2" y="285" font-size="12" fill="#211514" font-weight="700">67</text>
-<text x="890" y="285" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="310" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">12 mifi/editly</text>
-<rect x="260.0" y="298" width="168.0" height="16" fill="#211514"/>
-<rect x="428.0" y="298" width="123.2" height="16" fill="#9e2a20"/>
-<rect x="551.2" y="298" width="56.0" height="16" fill="#8f8780"/>
-<rect x="607.2" y="298" width="28.0" height="16" fill="#e2b8ae"/>
-<text x="643.2" y="311" font-size="12" fill="#211514" font-weight="700">67</text>
-<text x="890" y="311" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="336" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">13 obsproject/obs-studio</text>
-<rect x="260.0" y="324" width="151.2" height="16" fill="#211514"/>
-<rect x="411.2" y="324" width="100.8" height="16" fill="#9e2a20"/>
-<rect x="512.0" y="324" width="67.2" height="16" fill="#8f8780"/>
-<rect x="579.2" y="324" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="632.0" y="337" font-size="12" fill="#211514" font-weight="700">65</text>
-<text x="890" y="337" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="362" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">14 alyssaxuu/screenity</text>
-<rect x="260.0" y="350" width="156.8" height="16" fill="#211514"/>
-<rect x="416.8" y="350" width="95.2" height="16" fill="#9e2a20"/>
-<rect x="512.0" y="350" width="61.6" height="16" fill="#8f8780"/>
-<rect x="573.6" y="350" width="39.2" height="16" fill="#e2b8ae"/>
-<text x="620.8" y="363" font-size="12" fill="#211514" font-weight="700">63</text>
-<text x="890" y="363" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="388" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">15 SubtitleEdit/subtitleedit</text>
-<rect x="260.0" y="376" width="134.4" height="16" fill="#211514"/>
-<rect x="394.4" y="376" width="100.8" height="16" fill="#9e2a20"/>
-<rect x="495.2" y="376" width="67.2" height="16" fill="#8f8780"/>
-<rect x="562.4" y="376" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="620.8" y="389" font-size="12" fill="#211514" font-weight="700">63</text>
-<text x="890" y="389" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="414" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">16 mifi/lossless-cut</text>
-<rect x="260.0" y="402" width="140.0" height="16" fill="#211514"/>
-<rect x="400.0" y="402" width="100.8" height="16" fill="#9e2a20"/>
-<rect x="500.8" y="402" width="61.6" height="16" fill="#8f8780"/>
-<rect x="562.4" y="402" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="615.2" y="415" font-size="12" fill="#211514" font-weight="700">62</text>
-<text x="890" y="415" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="440" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">17 greensock/GSAP</text>
-<rect x="260.0" y="428" width="134.4" height="16" fill="#211514"/>
-<rect x="394.4" y="428" width="100.8" height="16" fill="#9e2a20"/>
-<rect x="495.2" y="428" width="56.0" height="16" fill="#8f8780"/>
-<rect x="551.2" y="428" width="50.4" height="16" fill="#e2b8ae"/>
-<text x="609.6" y="441" font-size="12" fill="#211514" font-weight="700">61</text>
-<text x="890" y="441" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="466" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">18 mltframework/shotcut</text>
-<rect x="260.0" y="454" width="134.4" height="16" fill="#211514"/>
-<rect x="394.4" y="454" width="89.6" height="16" fill="#9e2a20"/>
-<rect x="484.0" y="454" width="61.6" height="16" fill="#8f8780"/>
-<rect x="545.6" y="454" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="598.4" y="467" font-size="12" fill="#211514" font-weight="700">59</text>
-<text x="890" y="467" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="492" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">19 KDE/kdenlive</text>
-<rect x="260.0" y="480" width="128.8" height="16" fill="#211514"/>
-<rect x="388.8" y="480" width="89.6" height="16" fill="#9e2a20"/>
-<rect x="478.4" y="480" width="61.6" height="16" fill="#8f8780"/>
-<rect x="540.0" y="480" width="44.8" height="16" fill="#e2b8ae"/>
-<text x="592.8" y="493" font-size="12" fill="#211514" font-weight="700">58</text>
-<text x="890" y="493" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<text x="250" y="518" text-anchor="end" font-size="12" fill="#211514" font-family="IBM Plex Mono,DejaVu Sans Mono,Courier New,ui-monospace,monospace">20 theatre-js/theatre</text>
-<rect x="260.0" y="506" width="134.4" height="16" fill="#211514"/>
-<rect x="394.4" y="506" width="100.8" height="16" fill="#9e2a20"/>
-<rect x="495.2" y="506" width="56.0" height="16" fill="#8f8780"/>
-<rect x="551.2" y="506" width="22.4" height="16" fill="#e2b8ae"/>
-<text x="581.6" y="519" font-size="12" fill="#211514" font-weight="700">56</text>
-<text x="890" y="519" text-anchor="end" font-size="11" fill="#5a4a47">源码或文档可见</text>
-<rect x="260" y="534" width="10" height="10" fill="#211514"/><text x="274" y="543" font-size="11" fill="#5a4a47">业务适配</text>
-<rect x="380" y="534" width="10" height="10" fill="#9e2a20"/><text x="394" y="543" font-size="11" fill="#5a4a47">本地远程协同</text>
-<rect x="500" y="534" width="10" height="10" fill="#8f8780"/><text x="514" y="543" font-size="11" fill="#5a4a47">运行追踪恢复</text>
-<rect x="620" y="534" width="10" height="10" fill="#e2b8ae"/><text x="634" y="543" font-size="11" fill="#5a4a47">维护许可</text>
-</svg></div>
-<h3>排名总表</h3>
-<div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>项目</th><th>commit</th><th>得分</th><th>状态</th><th>核心机制</th></tr></thead><tbody><tr class="hot"><td class="n">01</td><td><a href="#r01">remotion-dev/remotion</a><br><span class="small">★79,863 · NOASSERTION</span></td><td class="mono">384f10e<br><span class="small">2026-12-16</span></td><td class="mono"><b>88</b></td><td><span class="st st-ok">实测通过</span></td><td>用 React 组件写视频：useCurrentFrame 驱动每一帧，Sequence 排时间线，renderMedia 在无头浏览器里逐帧截图再编码</td></tr><tr class="hot"><td class="n">02</td><td><a href="#r02">microsoft/playwright</a><br><span class="small">★102,683 · Apache-2.0</span></td><td class="mono">63ea496<br><span class="small">2026-12-16</span></td><td class="mono"><b>87</b></td><td><span class="st st-ok">实测通过</span></td><td>脚本化驱动浏览器，recordVideo 录下整个页面；鼠标移动、点击都能精确到坐标和时刻</td></tr><tr class="hot"><td class="n">03</td><td><a href="#r03">FFmpeg/FFmpeg</a><br><span class="small">★69,639 · NOASSERTION</span></td><td class="mono">a969c0c<br><span class="small">2026-12-16</span></td><td class="mono"><b>84</b></td><td><span class="st st-ok">实测通过</span></td><td>命令行滤镜图：trim / zoompan / drawtext / concat / aevalsrc，一条命令完成剪辑、缩放、字幕和配乐</td></tr><tr class=""><td class="n">04</td><td><a href="#r04">heygen-com/hyperframes</a><br><span class="small">★108,487 · Apache-2.0</span></td><td class="mono">684f473<br><span class="small">2026-12-16</span></td><td class="mono"><b>77</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>用 HTML 写视频、渲染成片，面向 AI 代理生成和逐帧修改</td></tr><tr class=""><td class="n">05</td><td><a href="#r05">motion-canvas/motion-canvas</a><br><span class="small">★21,223 · MIT</span></td><td class="mono">7b91435<br><span class="small">2026-07-02</span></td><td class="mono"><b>76</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>用 TypeScript 生成器函数写动画，yield 控制时间，编辑器里可拖时间轴</td></tr><tr class=""><td class="n">06</td><td><a href="#r06">WyattBlue/auto-editor</a><br><span class="small">★6,468 · Unlicense</span></td><td class="mono">988078a<br><span class="small">2026-12-15</span></td><td class="mono"><b>76</b></td><td><span class="st st-ok">实测通过</span></td><td>按音量或画面运动量自动找出「没事发生」的片段并剪掉，可导出时间线给剪辑软件</td></tr><tr class=""><td class="n">07</td><td><a href="#r07">charmbracelet/vhs</a><br><span class="small">★21,621 · MIT</span></td><td class="mono">7952ba1<br><span class="small">2026-12-16</span></td><td class="mono"><b>74</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>用 .tape 脚本描述终端里的输入和等待，自动录成 GIF / MP4</td></tr><tr class=""><td class="n">08</td><td><a href="#r08">Vanilagy/mediabunny</a><br><span class="small">★7,659 · MPL-2.0</span></td><td class="mono">b984163<br><span class="small">2026-12-16</span></td><td class="mono"><b>72</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>纯 TypeScript 的媒体读写库，基于 WebCodecs 在浏览器里解码、编码、封装 MP4 / WebM</td></tr><tr class=""><td class="n">09</td><td><a href="#r09">CapSoftware/Cap</a><br><span class="small">★26,678 · NOASSERTION</span></td><td class="mono">f23d7b3<br><span class="small">2026-12-16</span></td><td class="mono"><b>69</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>开源的录屏工具，录完自带自动缩放、背景、圆角和光标平滑</td></tr><tr class=""><td class="n">10</td><td><a href="#r10">ffmpegwasm/ffmpeg.wasm</a><br><span class="small">★18,039 · MIT</span></td><td class="mono">f876f90<br><span class="small">2025-09-17</span></td><td class="mono"><b>68</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>把 FFmpeg 编译成 WebAssembly，在浏览器里跑同样的命令</td></tr><tr class=""><td class="n">11</td><td><a href="#r11">ggml-org/whisper.cpp</a><br><span class="small">★56,177 · MIT</span></td><td class="mono">c331e9c<br><span class="small">2026-12-11</span></td><td class="mono"><b>67</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>本地 CPU 跑 Whisper 语音识别，输出带时间码的 SRT / VTT</td></tr><tr class=""><td class="n">12</td><td><a href="#r12">mifi/editly</a><br><span class="small">★5,680 · MIT</span></td><td class="mono">dc46674<br><span class="small">2025-02-20</span></td><td class="mono"><b>67</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>用一份 JSON5 描述片段、标题、转场，Node 调 FFmpeg 拼成片</td></tr><tr class=""><td class="n">13</td><td><a href="#r13">obsproject/obs-studio</a><br><span class="small">★81,061 · GPL-2.0</span></td><td class="mono">c7d09b9<br><span class="small">2026-12-16</span></td><td class="mono"><b>65</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>通用录屏 / 直播软件，场景和来源可组合，支持高帧率录制</td></tr><tr class=""><td class="n">14</td><td><a href="#r14">alyssaxuu/screenity</a><br><span class="small">★19,064 · GPL-3.0</span></td><td class="mono">e9abefc<br><span class="small">2026-11-25</span></td><td class="mono"><b>63</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>Chrome 扩展录屏，带标注、光标高亮、点击效果</td></tr><tr class=""><td class="n">15</td><td><a href="#r15">SubtitleEdit/subtitleedit</a><br><span class="small">★15,361 · MIT</span></td><td class="mono">02f6ed0<br><span class="small">2026-12-16</span></td><td class="mono"><b>63</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>字幕编辑器：调时间轴、检查阅读速度、批量转换格式</td></tr><tr class=""><td class="n">16</td><td><a href="#r16">mifi/lossless-cut</a><br><span class="small">★47,164 · GPL-2.0</span></td><td class="mono">89a3d70<br><span class="small">2026-12-16</span></td><td class="mono"><b>62</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>不重新编码地剪切和合并视频，速度快、画质无损</td></tr><tr class=""><td class="n">17</td><td><a href="#r17">greensock/GSAP</a><br><span class="small">★32,397 · 见仓库说明</span></td><td class="mono">5e6c35f<br><span class="small">2026-11-04</span></td><td class="mono"><b>61</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>网页动画时间线库，timeline 精确排时间</td></tr><tr class=""><td class="n">18</td><td><a href="#r18">mltframework/shotcut</a><br><span class="small">★15,960 · GPL-3.0</span></td><td class="mono">1700e07<br><span class="small">2026-12-16</span></td><td class="mono"><b>59</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>开源非线编，基于 MLT 框架，工程文件是 XML</td></tr><tr class=""><td class="n">19</td><td><a href="#r19">KDE/kdenlive</a><br><span class="small">★6,333 · GPL-3.0</span></td><td class="mono">f15d09f<br><span class="small">2026-12-16</span></td><td class="mono"><b>58</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>开源非线编，同样基于 MLT，带字幕和关键帧工具</td></tr><tr class=""><td class="n">20</td><td><a href="#r20">theatre-js/theatre</a><br><span class="small">★13,329 · Apache-2.0</span></td><td class="mono">6ea82b9<br><span class="small">2024-04-11</span></td><td class="mono"><b>56</b></td><td><span class="st st-doc">源码或文档可见</span></td><td>网页动画编辑器：在浏览器里拖关键帧，导出 JSON 状态</td></tr></tbody></table></div>
-<h3>三分支总图：做一支演示片</h3>
-<div class="branch" id="branch"><div class="tabs" role="tablist" aria-label="分支">
-<button class="on" data-b="n" role="tab" aria-selected="true">正常执行</button><button data-b="t" role="tab" aria-selected="false">模型超时</button><button data-b="r" role="tab" aria-selected="false">人工退回</button></div>
-<div class="tabs"><button class="step" id="stepBtn" type="button">逐步播放 ▸</button></div>
-<div class="svgwrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-label="正常执行 / 模型超时 / 人工退回 三分支总图" class="branch-svg" font-family="PingFang SC,Noto Sans SC,Noto Sans CJK SC,sans-serif">
-<rect width="960" height="340" fill="#f4efe6"/>
-<line class="e n r" data-a="in" data-b="gen" x1="140" y1="170" x2="170" y2="170" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e n r" data-a="gen" data-b="human" x1="290" y1="170" x2="320" y2="170" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e n t r" data-a="human" data-b="chk" x1="440" y1="170" x2="500" y2="170" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e n t r" data-a="chk" data-b="gate" x1="620" y1="170" x2="660" y2="170" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e n t r" data-a="gate" data-b="out" x1="780" y1="170" x2="820" y2="170" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e t" data-a="in" data-b="local" x1="80" y1="150" x2="170" y2="60" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e t" data-a="local" data-b="human" x1="290" y1="60" x2="380" y2="150" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e r" data-a="gate" data-b="regen" x1="720" y1="190" x2="620" y2="290" stroke="#cfc4b4" stroke-width="2"/>
-<line class="e r" data-a="regen" data-b="chk" x1="560" y1="270" x2="560" y2="190" stroke="#cfc4b4" stroke-width="2"/>
-<g class="nd" data-n="in"><rect x="20" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="80" y="167" text-anchor="middle" font-size="12" fill="#211514">类型 · 时长</text>
-<text x="80" y="182" text-anchor="middle" font-size="12" fill="#211514">比例 → 结构</text>
-</g>
-<g class="nd" data-n="gen"><rect x="170" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="230" y="167" text-anchor="middle" font-size="12" fill="#211514">remote LLM</text>
-<text x="230" y="182" text-anchor="middle" font-size="12" fill="#211514">写字幕初稿</text>
-</g>
-<g class="nd" data-n="human"><rect x="320" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="380" y="167" text-anchor="middle" font-size="12" fill="#211514">人定钩子</text>
-<text x="380" y="182" text-anchor="middle" font-size="12" fill="#211514">跑录屏脚本</text>
-</g>
-<g class="nd" data-n="chk"><rect x="500" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="560" y="167" text-anchor="middle" font-size="12" fill="#211514">自动检查</text>
-<text x="560" y="182" text-anchor="middle" font-size="12" fill="#211514">落拍·聚焦·字数</text>
-</g>
-<g class="nd" data-n="gate"><rect x="660" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="720" y="167" text-anchor="middle" font-size="12" fill="#211514">interrupt</text>
-<text x="720" y="182" text-anchor="middle" font-size="12" fill="#211514">手机上审片</text>
-</g>
-<g class="nd" data-n="out"><rect x="820" y="150" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="880" y="167" text-anchor="middle" font-size="12" fill="#211514">渲染导出</text>
-<text x="880" y="182" text-anchor="middle" font-size="12" fill="#211514">16:9 + 9:16</text>
-</g>
-<g class="nd" data-n="local"><rect x="170" y="40" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="230" y="57" text-anchor="middle" font-size="12" fill="#211514">fallback</text>
-<text x="230" y="72" text-anchor="middle" font-size="12" fill="#211514">本地字幕模板</text>
-</g>
-<g class="nd" data-n="regen"><rect x="500" y="270" width="120" height="40" fill="#fffdf8" stroke="#cfc4b4" stroke-width="1.6" rx="3"/>
-<text x="560" y="287" text-anchor="middle" font-size="12" fill="#211514">只重做</text>
-<text x="560" y="302" text-anchor="middle" font-size="12" fill="#211514">被退回的镜头</text>
-</g>
-<text x="20" y="325" font-size="12" fill="#5a4a47">黑＝正常 · 红＝模型超时 · 虚线＝人工退回 ｜ 自动检查为本机实测（t2–t5）；模型只写字幕初稿，镜头顺序由人定</text></svg></div>
-<p id="branchNote" class="note" aria-live="polite"></p></div>
-<h3>Top 3 试跑结果（另补测 1 个 + 网页工具）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>项目</th><th>做了什么</th><th>结果</th></tr></thead><tbody>
-<tr><td class="n">01</td><td>remotion-dev/remotion 4.0.550</td><td>React 组件 + 同一份分镜 JSON 和 t3 算出的缩放关键帧，OffthreadVideo 引用录屏，renderMedia 出 H.264</td><td><span class="st st-ok">实测通过</span> 12.6 秒成片渲染 17.7 秒（打包 2.6 秒）、832 KB；3 个点击处的波纹位置和 FFmpeg 版相差 ≤ 5 px。第一次运行自动下载 102.5 MB 的 chrome-headless-shell；第一次打包时 public 目录没指定，音频 404，改为显式传 publicDir 后通过。许可：个人和 ≤3 人公司免费。</td></tr>
-<tr><td class="n">02</td><td>microsoft/playwright 1.66.0</td><td>脚本驱动自制的虚构产品「小记」，1280×720 recordVideo；注入光标和点击波纹；用品红闪帧标记零点，分析每一帧</td><td><span class="st st-ok">实测通过</span> 录像 25 fps；不注入光标时按钮上方暗像素 0/0（录像里没有光标），注入后 180/180。闪帧在第 0.8 秒；3 次点击的波纹 3/3 检测到，比日志晚 67、88、76 ms，所以缩放关键帧提前 0.1 秒。</td></tr>
-<tr><td class="n">03</td><td>FFmpeg/FFmpeg（7.1.5-0+deb13u1 Copyright）</td><td>Python 读分镜 JSON 生成滤镜：trim 按拍切、zoompan 跟随点击、drawtext 字幕与角标、aevalsrc 合成节拍，concat 出 16:9 和 9:16</td><td><span class="st st-ok">实测通过</span> 两版共 6.1 秒渲染，16:9 413 KB；剪切点 2/3 被场景检测找到，误差 0 ms（第 3 个是同一界面的跳剪，检测不到，加了「已剪掉 2.6 秒等待」角标）；聚焦 3/3，偏差 ≤ 22 px。第一版把点击坐标用在了放大 2 倍前的坐标系里，第 2、3 次缩放对错了位置。</td></tr>
-<tr><td class="n">+</td><td>WyattBlue/auto-editor 31.12.0</td><td>按画面运动量自动剪掉静止段，阈值 0.02 和 0.005 各跑一次，和人工剪辑对比</td><td><span class="st st-ok">实测通过</span> 0.02：10.88 → 6.16 秒，3.31 秒等待留 1.27 秒；0.005：→ 7.48 秒。两次都把「已导出 3 条待办」的提示剪到只剩 0.36 秒，同步闪帧也留着。适合粗剪，结果画面要人工补回。</td></tr>
-<tr><td class="n">+</td><td>本页分镜生成器 + axe-core 4.14.1</td><td>5 类产品 × 3 种时长 × 3 种比例全部生成并检查总时长、落拍、字幕速度；画布预览播放；MediaRecorder 导出 WebM 并用 ffprobe 检查；下载 JSON / Markdown</td><td><span class="st st-ok">实测通过</span> 18/18；axe 违规：index-initial 0、ratio-9x16 0、tab-checks 0、negative-control 1（反向对照的那条说明检测有效）。</td></tr>
-</tbody></table></div>
-<p class="note">最值得移植的一项机制：<b>分镜即数据，渲染逐帧确定</b>。镜头顺序、拍数、字幕、缩放关键帧都存在一份 JSON 里；Remotion 用 useCurrentFrame 按帧号算画面，FFmpeg 用 zoompan 按时间算画面，两条路线拿同一份数据渲染，聚焦位置只差 5 px。这样改文案、换比例、换产品都只是改数据再跑一次，不用重剪；座舱 HMI 的动效规格、演示视频同样可以这样存。</p>
-<h3>逐项图解与试跑指令</h3><div class="cards"><article class="card" id="r01"><object data="diagrams/repo-01.svg" type="image/svg+xml" aria-label="remotion-dev/remotion 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/remotion-dev/remotion">github.com/remotion-dev/remotion</a> · <a href="https://github.com/remotion-dev/remotion/commit/384f10e62e105f1d48e6e910fea159a4fcaa976f">commit 384f10e</a></dd><dt>核心机制</dt><dd>用 React 组件写视频：useCurrentFrame 驱动每一帧，Sequence 排时间线，renderMedia 在无头浏览器里逐帧截图再编码</dd><dt>能借给本模板什么</dt><dd>分镜 JSON 直接当 props 传进组件，换产品只换 JSON 和录屏；预览和成片同一份代码</dd><dt>证据</dt><dd>t4（remotion 4.0.550）：同一份分镜和缩放关键帧，12.6 秒成片渲染 17.7 秒、832 KB；3 个点击处的焦点位置和 FFmpeg 版相差 ≤ 5 px。首次运行自动下载 102.5 MB 的 chrome-headless-shell</dd><dt>许可</dt><dd>Remotion License：个人和 ≤3 名员工的营利组织免费（含商用），更大的公司需要买公司授权</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; npm i &amp;&amp; node t4_remotion.mjs &amp;&amp; python3 t4_check.py</code></dd></dl></article><article class="card" id="r02"><object data="diagrams/repo-02.svg" type="image/svg+xml" aria-label="microsoft/playwright 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/microsoft/playwright">github.com/microsoft/playwright</a> · <a href="https://github.com/microsoft/playwright/commit/63ea496f9895a45a9355ba1248ceb4c179a9edf3">commit 63ea496</a></dd><dt>核心机制</dt><dd>脚本化驱动浏览器，recordVideo 录下整个页面；鼠标移动、点击都能精确到坐标和时刻</dd><dt>能借给本模板什么</dt><dd>录屏可以复现：同一段脚本每次录出相同的操作节奏，事件日志直接变成缩放关键帧</dd><dt>证据</dt><dd>t2（playwright-core 1.66.0）：录自制虚构产品「小记」。录像里没有原生光标（无注入时按钮上暗像素 0），要自己注入光标和点击波纹；用品红闪帧对齐后，3 次点击的波纹都检测到，比日志晚 67–88 ms（约 2 帧）</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; npm i &amp;&amp; node t2_record.mjs &amp;&amp; NO_OVERLAY=1 node t2_record.mjs &amp;&amp; python3 t2_analyze.py</code></dd></dl></article><article class="card" id="r03"><object data="diagrams/repo-03.svg" type="image/svg+xml" aria-label="FFmpeg/FFmpeg 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/FFmpeg/FFmpeg">github.com/FFmpeg/FFmpeg</a> · <a href="https://github.com/FFmpeg/FFmpeg/commit/a969c0ca8ab42e99afa652baf1b724a241893a39">commit a969c0c</a></dd><dt>核心机制</dt><dd>命令行滤镜图：trim / zoompan / drawtext / concat / aevalsrc，一条命令完成剪辑、缩放、字幕和配乐</dd><dt>能借给本模板什么</dt><dd>不依赖任何收费软件就能按分镜批量出 16:9 和 9:16 两版；适合做「模板 + 脚本」的交付</dd><dt>证据</dt><dd>t3（ffmpeg 7.1.5）：12.6 秒成片 16:9 + 9:16 共 6.1 秒渲染，16:9 413 KB；剪切点 3 个里 2 个被场景检测找到且误差 0 ms，第 3 个是同一界面的跳剪（检测不到，所以加了角标）；3 次点击都在缩放画面里找到，与理想位置偏差 ≤ 22 px</dd><dt>许可</dt><dd>LGPL 2.1+；本机 Debian 版带 libx264，二进制按 GPL 分发（只影响分发软件，不影响成片）</dd><dt>试跑指令</dt><dd><code>cd trials &amp;&amp; python3 t3_ffmpeg.py</code></dd></dl></article><article class="card" id="r04"><object data="diagrams/repo-04.svg" type="image/svg+xml" aria-label="heygen-com/hyperframes 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/heygen-com/hyperframes">github.com/heygen-com/hyperframes</a> · <a href="https://github.com/heygen-com/hyperframes/commit/684f4738c20d1178d68cce5dccf63eb23a5266f8">commit 684f473</a></dd><dt>核心机制</dt><dd>用 HTML 写视频、渲染成片，面向 AI 代理生成和逐帧修改</dd><dt>能借给本模板什么</dt><dd>「HTML 即分镜」的思路：模板可以直接是网页，用浏览器预览</dd><dt>证据</dt><dd>只读 README：Apache-2.0；定位是 AI 视频编辑器，未在本机安装试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）npx hyperframes --help</code></dd></dl></article><article class="card" id="r05"><object data="diagrams/repo-05.svg" type="image/svg+xml" aria-label="motion-canvas/motion-canvas 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/motion-canvas/motion-canvas">github.com/motion-canvas/motion-canvas</a> · <a href="https://github.com/motion-canvas/motion-canvas/commit/7b91435c301d530351dcf5ebb91dd139c002e405">commit 7b91435</a></dd><dt>核心机制</dt><dd>用 TypeScript 生成器函数写动画，yield 控制时间，编辑器里可拖时间轴</dd><dt>能借给本模板什么</dt><dd>适合做片头、数据动画这类「讲解型」镜头，和录屏拼接</dd><dt>证据</dt><dd>只读源码和文档：MIT；最新 commit 2026-07-02，近半年无新提交</dd><dt>试跑指令</dt><dd><code>（未试跑）npm init @motion-canvas@latest</code></dd></dl></article><article class="card" id="r06"><object data="diagrams/repo-06.svg" type="image/svg+xml" aria-label="WyattBlue/auto-editor 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/WyattBlue/auto-editor">github.com/WyattBlue/auto-editor</a> · <a href="https://github.com/WyattBlue/auto-editor/commit/988078a1d0f1cb37eac89f05feb22c43755c1a68">commit 988078a</a></dd><dt>核心机制</dt><dd>按音量或画面运动量自动找出「没事发生」的片段并剪掉，可导出时间线给剪辑软件</dd><dt>能借给本模板什么</dt><dd>粗剪录屏里的停顿；但要人工保护结果画面和提示</dd><dt>证据</dt><dd>t5（auto-editor 31.12.0）：阈值 0.02 时 10.88 秒 → 6.16 秒，3.31 秒等待只留 1.27 秒；但导出成功的提示（9.0 秒后静止）也被剪到只剩 0.36 秒，开头的同步闪帧也被保留。阈值 0.005 时 → 7.48 秒，同样剪掉了结果停留</dd><dt>许可</dt><dd>Unlicense</dd><dt>试跑指令</dt><dd><code>pip install auto-editor &amp;&amp; cd trials &amp;&amp; python3 t5_autoeditor.py</code></dd></dl></article><article class="card" id="r07"><object data="diagrams/repo-07.svg" type="image/svg+xml" aria-label="charmbracelet/vhs 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/charmbracelet/vhs">github.com/charmbracelet/vhs</a> · <a href="https://github.com/charmbracelet/vhs/commit/7952ba1889d6a4349a1e70f4d5c2d00d731dad7a">commit 7952ba1</a></dd><dt>核心机制</dt><dd>用 .tape 脚本描述终端里的输入和等待，自动录成 GIF / MP4</dd><dt>能借给本模板什么</dt><dd>命令行工具的演示可以写成脚本，每次重录节奏一致</dd><dt>证据</dt><dd>只读文档：MIT；需要 ttyd 和 ffmpeg，本机未装 ttyd，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）vhs demo.tape</code></dd></dl></article><article class="card" id="r08"><object data="diagrams/repo-08.svg" type="image/svg+xml" aria-label="Vanilagy/mediabunny 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/Vanilagy/mediabunny">github.com/Vanilagy/mediabunny</a> · <a href="https://github.com/Vanilagy/mediabunny/commit/b9841632e89f9258e7d54039c18d239767e627ea">commit b984163</a></dd><dt>核心机制</dt><dd>纯 TypeScript 的媒体读写库，基于 WebCodecs 在浏览器里解码、编码、封装 MP4 / WebM</dd><dt>能借给本模板什么</dt><dd>让网页模板直接在浏览器导出 MP4，不用上传素材</dd><dt>证据</dt><dd>只读源码：MPL-2.0；本页的浏览器导出先用了原生 MediaRecorder（只能出 WebM），出 MP4 需要这类库</dd><dt>试跑指令</dt><dd><code>（未试跑）npm i mediabunny</code></dd></dl></article><article class="card" id="r09"><object data="diagrams/repo-09.svg" type="image/svg+xml" aria-label="CapSoftware/Cap 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/CapSoftware/Cap">github.com/CapSoftware/Cap</a> · <a href="https://github.com/CapSoftware/Cap/commit/f23d7b34a7e2a1a0b3e613d4b195cf9fb19cc090">commit f23d7b3</a></dd><dt>核心机制</dt><dd>开源的录屏工具，录完自带自动缩放、背景、圆角和光标平滑</dd><dt>能借给本模板什么</dt><dd>对照它的默认参数（缩放时长、光标平滑）来定模板的建议值</dd><dt>证据</dt><dd>只读 LICENSE：主体 AGPLv3，部分 crate 为 MIT；桌面应用，本机无图形界面未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r10"><object data="diagrams/repo-10.svg" type="image/svg+xml" aria-label="ffmpegwasm/ffmpeg.wasm 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/ffmpegwasm/ffmpeg.wasm">github.com/ffmpegwasm/ffmpeg.wasm</a> · <a href="https://github.com/ffmpegwasm/ffmpeg.wasm/commit/f876f907c7e9b9bf51d4ed0b913a855a63ae63fc">commit f876f90</a></dd><dt>核心机制</dt><dd>把 FFmpeg 编译成 WebAssembly，在浏览器里跑同样的命令</dd><dt>能借给本模板什么</dt><dd>让买家在网页里套模板、不装软件；代价是速度慢、包体大</dd><dt>证据</dt><dd>只读源码：MIT；最新 commit 2025-09-17，一年多没有新提交</dd><dt>试跑指令</dt><dd><code>（未试跑）npm i @ffmpeg/ffmpeg</code></dd></dl></article><article class="card" id="r11"><object data="diagrams/repo-11.svg" type="image/svg+xml" aria-label="ggml-org/whisper.cpp 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/ggml-org/whisper.cpp">github.com/ggml-org/whisper.cpp</a> · <a href="https://github.com/ggml-org/whisper.cpp/commit/c331e9ca30b539cb5104150cabd654b6d6cd011c">commit c331e9c</a></dd><dt>核心机制</dt><dd>本地 CPU 跑 Whisper 语音识别，输出带时间码的 SRT / VTT</dd><dt>能借给本模板什么</dt><dd>有口播的演示可以本地出字幕初稿，不上传音频</dd><dt>证据</dt><dd>只读源码：MIT；样片没有口播，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）./main -m ggml-base.bin -f talk.wav -osrt</code></dd></dl></article><article class="card" id="r12"><object data="diagrams/repo-12.svg" type="image/svg+xml" aria-label="mifi/editly 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/mifi/editly">github.com/mifi/editly</a> · <a href="https://github.com/mifi/editly/commit/dc46674052eacd15ef6e0f563a58eb378b3804ad">commit dc46674</a></dd><dt>核心机制</dt><dd>用一份 JSON5 描述片段、标题、转场，Node 调 FFmpeg 拼成片</dd><dt>能借给本模板什么</dt><dd>和本页分镜 JSON 的思路一样：声明式剪辑</dd><dt>证据</dt><dd>只读源码：MIT；最新 commit 2025-02-20；依赖 headless-gl 原生模块，未试装</dd><dt>试跑指令</dt><dd><code>（未试跑）npx editly spec.json5</code></dd></dl></article><article class="card" id="r13"><object data="diagrams/repo-13.svg" type="image/svg+xml" aria-label="obsproject/obs-studio 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/obsproject/obs-studio">github.com/obsproject/obs-studio</a> · <a href="https://github.com/obsproject/obs-studio/commit/c7d09b945cc7dd2d7484a806ee3868b22cb9ab73">commit c7d09b9</a></dd><dt>核心机制</dt><dd>通用录屏 / 直播软件，场景和来源可组合，支持高帧率录制</dd><dt>能借给本模板什么</dt><dd>真人操作的录屏用它录 60 fps 源素材</dd><dt>证据</dt><dd>只读源码：GPL-2.0；桌面应用，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r14"><object data="diagrams/repo-14.svg" type="image/svg+xml" aria-label="alyssaxuu/screenity 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/alyssaxuu/screenity">github.com/alyssaxuu/screenity</a> · <a href="https://github.com/alyssaxuu/screenity/commit/e9abefcaa486b4d8e530a3bd12f9b6deecbf42bf">commit e9abefc</a></dd><dt>核心机制</dt><dd>Chrome 扩展录屏，带标注、光标高亮、点击效果</dd><dt>能借给本模板什么</dt><dd>参考它的光标高亮和点击效果的默认样式</dd><dt>证据</dt><dd>只读源码：GPL-3.0；扩展需要图形界面，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）Chrome 扩展</code></dd></dl></article><article class="card" id="r15"><object data="diagrams/repo-15.svg" type="image/svg+xml" aria-label="SubtitleEdit/subtitleedit 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/SubtitleEdit/subtitleedit">github.com/SubtitleEdit/subtitleedit</a> · <a href="https://github.com/SubtitleEdit/subtitleedit/commit/02f6ed034f11c0d856d2bfb279c4e9db27619680">commit 02f6ed0</a></dd><dt>核心机制</dt><dd>字幕编辑器：调时间轴、检查阅读速度、批量转换格式</dd><dt>能借给本模板什么</dt><dd>交付前检查字幕每秒字数，和本页生成器的阅读速度检查一致</dd><dt>证据</dt><dd>只读源码：MIT；Windows 程序，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r16"><object data="diagrams/repo-16.svg" type="image/svg+xml" aria-label="mifi/lossless-cut 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/mifi/lossless-cut">github.com/mifi/lossless-cut</a> · <a href="https://github.com/mifi/lossless-cut/commit/89a3d70d40ef6deaae8b7e72c283917b2289374e">commit 89a3d70</a></dd><dt>核心机制</dt><dd>不重新编码地剪切和合并视频，速度快、画质无损</dd><dt>能借给本模板什么</dt><dd>录屏粗剪先用无损切，减少一次压缩</dd><dt>证据</dt><dd>只读源码：GPL-2.0；桌面应用，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r17"><object data="diagrams/repo-17.svg" type="image/svg+xml" aria-label="greensock/GSAP 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/greensock/GSAP">github.com/greensock/GSAP</a> · <a href="https://github.com/greensock/GSAP/commit/5e6c35ff8eedea12d4f229129def635277d8b0f2">commit 5e6c35f</a></dd><dt>核心机制</dt><dd>网页动画时间线库，timeline 精确排时间</dd><dt>能借给本模板什么</dt><dd>网页内预览模板动画可以用它的时间线；本页预览用的是原生 canvas</dd><dt>证据</dt><dd>只读 README：Webflow 收购后全部插件免费（含商用），采用 GreenSock 自有 no charge 许可，不是 OSI 许可</dd><dt>试跑指令</dt><dd><code>（未试跑）npm i gsap</code></dd></dl></article><article class="card" id="r18"><object data="diagrams/repo-18.svg" type="image/svg+xml" aria-label="mltframework/shotcut 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/mltframework/shotcut">github.com/mltframework/shotcut</a> · <a href="https://github.com/mltframework/shotcut/commit/1700e07fa46e48b9c2b7cd14488d5c578b281ac5">commit 1700e07</a></dd><dt>核心机制</dt><dd>开源非线编，基于 MLT 框架，工程文件是 XML</dd><dt>能借给本模板什么</dt><dd>给不写代码的买家：模板交付成 Shotcut 工程，替换素材即可</dd><dt>证据</dt><dd>只读源码：GPL-3.0；桌面应用，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r19"><object data="diagrams/repo-19.svg" type="image/svg+xml" aria-label="KDE/kdenlive 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/KDE/kdenlive">github.com/KDE/kdenlive</a> · <a href="https://github.com/KDE/kdenlive/commit/f15d09ff525ad71e664e47b5127549b9d7e67e8d">commit f15d09f</a></dd><dt>核心机制</dt><dd>开源非线编，同样基于 MLT，带字幕和关键帧工具</dd><dt>能借给本模板什么</dt><dd>另一种工程模板交付形式</dd><dt>证据</dt><dd>只读源码：GPL-3.0；GitHub 为 KDE 镜像，桌面应用，未试跑</dd><dt>试跑指令</dt><dd><code>（未试跑）桌面应用</code></dd></dl></article><article class="card" id="r20"><object data="diagrams/repo-20.svg" type="image/svg+xml" aria-label="theatre-js/theatre 结构图"></object><dl><dt>仓库</dt><dd><a href="https://github.com/theatre-js/theatre">github.com/theatre-js/theatre</a> · <a href="https://github.com/theatre-js/theatre/commit/6ea82b938ea49609489f6377ded693ccc6ee8f5b">commit 6ea82b9</a></dd><dt>核心机制</dt><dd>网页动画编辑器：在浏览器里拖关键帧，导出 JSON 状态</dd><dt>能借给本模板什么</dt><dd>关键帧存成 JSON 的做法可参考；但项目已不活跃</dd><dt>证据</dt><dd>只读源码：Apache-2.0；最新 commit 2024-04-11</dd><dt>试跑指令</dt><dd><code>（未试跑）npm i @theatre/core</code></dd></dl></article></div>
-</div></section><section id="principles"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 04</span><header class="sh"><span class="no">04</span><div><h2>第一性原理 7 问</h2><p class="lead">问题：录屏工具越来越多（有的自带自动缩放），AI 也能生成视频，为什么还有人为一个演示视频模板付钱？</p></div></header><div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>问题</th><th>回答</th></tr></thead><tbody><tr><td class="n">01</td><td>1 惯例与真相</td><td>照搬惯例：演示片 = 录屏 + 背景音乐。只是历史习惯：按功能顺序从头演到尾。客观约束：观众在前几秒决定看不看，所以结构要先给结果；画面上的文字要在手机上看得清。</td></tr><tr><td class="n">02</td><td>2 基础单元与成本</td><td>基础单元＝一个镜头：时长（拍数）、画面、镜头动作、字幕、转场。成本：FFmpeg 渲染 12.6 秒两版只要 6.1 秒（t3）；贵的是想清楚分镜和录一遍干净的操作，约 2–4 小时（推断）。</td></tr><tr><td class="n">03</td><td>3 需求是谁的</td><td>是没有剪辑师的独立开发者和设计师。原始问题仍在：录屏平淡、看不出交互亮点。可以删：复杂转场、粒子特效、3D。先删，再把结果画面、缩放和节奏做准。</td></tr><tr><td class="n">04</td><td>4 规模极大时</td><td>做 100 支片子时，问题是一致性和返工：改一句文案要重剪。从零重做：分镜存成数据，录屏用脚本，渲染全自动；改文案 = 改 JSON 再跑一次。</td></tr><tr><td class="n">05</td><td>5 抄不走的部分</td><td>模板版式一天就能被仿。留得住的是：交互设计师对「哪一下是亮点」的判断、录屏脚本和对齐方法、以及每支片子积累下来的参数（缩放倍率、停留时长）。</td></tr><tr><td class="n">06</td><td>6 赚钱还是创造价值</td><td>目标是让一个产品的发布片在 1 天内做完，并且讲清楚。最坏结果：7 天没咨询，损失约 12 小时；样片和流程直接进作品集，可以接受。不愿面对的坏消息：录屏工具在快速内置自动缩放，纯模板的价值会被压缩。</td></tr><tr><td class="n">07</td><td>7 结论与行动</td><td>结论：值得 7 天低成本验证，卖点放在「叙事结构 + 可重录 + 一次出两种比例」，不放在特效。行动：① 本人确认标题与定价；② 本人决定是否发布；③ 记录 7 天咨询；④ 有人问轻定制再开放。</td></tr></tbody></table></div></div></section><section id="scale"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 06</span><header class="sh"><span class="no">06</span><div><h2>100 倍能力提升分析（未改代码）</h2><p class="lead">对象：从「有一个做好的产品」到「发布片可以上线」的链路。目标能力：同样时间里能交付的合格成片数量。</p></div></header><h3>真实运行数据（本机）</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>环节</th><th>实测 / 估算</th><th>来源</th></tr></thead><tbody><tr><td class="n">01</td><td>Playwright 录 10.8 秒脚本化操作</td><td>约 9 秒（与操作时长相当）</td><td>trials/rec/events.json（实测）</td></tr><tr><td class="n">02</td><td>闪帧对齐 + 点击波纹检测</td><td>约 5 秒</td><td>trials/t2_out.json（实测）</td></tr><tr><td class="n">03</td><td>FFmpeg 渲染 16:9 + 9:16 两版</td><td>6.1 秒</td><td>trials/t3_out.json（实测）</td></tr><tr><td class="n">04</td><td>Remotion 渲染 16:9 一版</td><td>17.7 秒（首次另需下载 102.5 MB 浏览器）</td><td>trials/t4_out.json（实测）</td></tr><tr><td class="n">05</td><td>auto-editor 粗剪</td><td>约 1–2 秒</td><td>trials/t5_out.json（实测）</td></tr><tr><td class="n">06</td><td>写分镜 + 调录屏脚本</td><td>约 2–4 小时</td><td>推断，待计时验证</td></tr></tbody></table></div>
-<p>结论：渲染已经接近零成本，瓶颈在分镜判断和录屏脚本。100 倍要靠把判断存下来复用：结构库、参数默认值、录屏脚本。</p>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>卡点</th><th>现在</th><th>100 倍做法</th><th>风险</th></tr></thead><tbody><tr><td class="n">01</td><td>分镜</td><td>每支片子从头想</td><td>按产品类型 × 时长的结构库，生成器出初稿</td><td>结构雷同，需要人改钩子</td></tr><tr><td class="n">02</td><td>录屏</td><td>手动录，失误重来</td><td>脚本录屏，可重录</td><td>脚本维护成本；真实产品登录态</td></tr><tr><td class="n">03</td><td>缩放</td><td>在剪辑软件里逐段拉关键帧</td><td>事件日志自动生成关键帧</td><td>目标在边缘时会被夹边（t3 第 1 个点击偏左）</td></tr><tr><td class="n">04</td><td>比例</td><td>每种比例重剪</td><td>同一分镜出三种比例</td><td>9:16 文字小，要单独调缩放</td></tr><tr><td class="n">05</td><td>检查</td><td>人看</td><td>脚本检查剪切点、聚焦、字幕速度</td><td>脚本只能查可量化的部分</td></tr></tbody></table></div>
-<p>不改代码的最小动作：把 t3 的参数（缩放 1.7 / 2.2、提前 0.1 秒、停留 0.9 秒、结果停留 ≥ 1.5 秒）写进模板 README，作为默认值。</p><figure class="inline-img"><img data-img="hmi" alt="夜间的通用中控台：旋钮和中控屏，屏上是灰色方块界面和一个带波纹的点击位置；前景的小监视器里是同一画面的放大" width="720" height="540"><figcaption>同样的聚焦与节奏，用在座舱 HMI 演示上（示意图，AI 生成）</figcaption></figure></div></section><section id="risks"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 07</span><header class="sh"><span class="no">07</span><div><h2>20 项风险：方向 15 × HMI 主线</h2><p class="lead">每一项给出在本方向上的具体做法和可检测信号。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>风险</th><th>本方向做法</th><th>检测信号</th></tr></thead><tbody><tr><td class="n">01</td><td><b>自我认知偏差</b></td><td>用 t2–t5 的数字说话，不写「高级感」这类无法检验的词</td><td>每条卖点能对应一个测试结果</td></tr><tr><td class="n">02</td><td><b>完美主义作品集陷阱</b></td><td>先交 1 支 30 秒样片，不等三种时长都做完</td><td>D3 有成片</td></tr><tr><td class="n">03</td><td><b>调研无限延长</b></td><td>工具调研止于 20 个仓库，Top 3 跑完就进入样片</td><td>D2 开始录屏</td></tr><tr><td class="n">04</td><td><b>技能焦虑</b></td><td>Remotion 不会就用 FFmpeg 版；两条路线成片聚焦差 ≤ 5 px</td><td>样片按时完成</td></tr><tr><td class="n">05</td><td><b>证据不足</b></td><td>没有细分成交样本，所有价格标「建议值」</td><td>页面无未标注的数字</td></tr><tr><td class="n">06</td><td><b>版权与授权</b></td><td>音乐自制、字体 OFL、录屏只用自制产品</td><td>交付清单三项授权有记录</td></tr><tr><td class="n">07</td><td><b>他人产品录屏</b></td><td>不录真实品牌界面做样片</td><td>样片只出现「小记」</td></tr><tr><td class="n">08</td><td><b>夸大产品速度</b></td><td>跳过等待必须加角标</td><td>t3 成片有「已剪掉 2.6 秒等待」</td></tr><tr><td class="n">09</td><td><b>承诺传播效果</b></td><td>文案只承诺交付物和修改次数</td><td>上架草稿无播放量承诺</td></tr><tr><td class="n">10</td><td><b>工具许可变化</b></td><td>Remotion 5.0 许可会调整，卖给团队前复核 LICENSE.md</td><td>每次交付前核对一次</td></tr><tr><td class="n">11</td><td><b>定制范围蔓延</b></td><td>轻定制写明 2 次修改、3 个工作日</td><td>超出部分另报价</td></tr><tr><td class="n">12</td><td><b>素材隐私</b></td><td>录屏前换假数据，检查邮箱、密钥</td><td>成片逐帧抽查无真实信息</td></tr><tr><td class="n">13</td><td><b>9:16 文字过小</b></td><td>9:16 基础缩放 1.35、聚焦 2.2</td><td>聚焦时正文 ≥ 16 px</td></tr><tr><td class="n">14</td><td><b>自动剪辑误伤</b></td><td>auto-editor 粗剪后人工补回结果停留</td><td>结果画面 ≥ 1.5 秒</td></tr><tr><td class="n">15</td><td><b>平台遮挡</b></td><td>竖版字幕避开底部 20%、右侧 15%（推断）</td><td>发布前用平台预览核对</td></tr><tr><td class="n">16</td><td><b>账号风控</b></td><td>不抓取小红书，不批量发布</td><td>只人工发布与记录</td></tr><tr><td class="n">17</td><td><b>时间投入失控</b></td><td>7 天总投入 ≤ 12 小时</td><td>每日记录时长</td></tr><tr><td class="n">18</td><td><b>HMI 主线偏离</b></td><td>样片优先录 HMI 原型</td><td>作品集里至少 1 支 HMI 演示</td></tr><tr><td class="n">19</td><td><b>可访问性</b></td><td>网页工具键盘可用、axe 0 违规</td><td>t1 / shot15 结果</td></tr><tr><td class="n">20</td><td><b>单一渠道依赖</b></td><td>模板同时放作品集和个人网站</td><td>至少 2 个展示位置</td></tr></tbody></table></div></div></section><section id="models"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 08</span><header class="sh"><span class="no">08</span><div><h2>20 个思维模型核对</h2><p class="lead">逐项对照网站内容；原清单缺少节奏和剪辑方面的模型，补充 6 个。</p></div></header><div class="tw"><table class="ledger dense"><thead><tr><th class="n">#</th><th>模型</th><th>在方向 15 的落点</th><th>在哪里看</th></tr></thead><tbody><tr><td class="n">01</td><td><b>第一性原理</b></td><td>演示片的基本单元是镜头，不是特效</td><td>见 04</td></tr><tr><td class="n">02</td><td><b>逆向思维</b></td><td>先写「观众第 3 秒还不知道这是什么」会怎样，再定钩子</td><td>见 01 ①</td></tr><tr><td class="n">03</td><td><b>二阶效应</b></td><td>自动缩放让每支片子都一样，结构和判断才是差异</td><td>见 04 第 5 问</td></tr><tr><td class="n">04</td><td><b>机会成本</b></td><td>7 天 ≤ 12 小时，止损线明确</td><td>见 01 ④</td></tr><tr><td class="n">05</td><td><b>帕累托</b></td><td>结果画面、缩放、节奏三件事决定大部分观感</td><td>见 05 生成器</td></tr><tr><td class="n">06</td><td><b>约束理论</b></td><td>瓶颈在分镜和录屏，不在渲染</td><td>见 06</td></tr><tr><td class="n">07</td><td><b>最小可行</b></td><td>1 支 30 秒样片 + 上架草稿</td><td>见 01 ④</td></tr><tr><td class="n">08</td><td><b>可证伪</b></td><td>每个卖点都有对应测试，可以被推翻</td><td>见 10</td></tr><tr><td class="n">09</td><td><b>复利</b></td><td>每支片子的参数沉淀成模板默认值</td><td>见 06</td></tr><tr><td class="n">10</td><td><b>护城河</b></td><td>交互判断 + 录屏脚本 + 参数库</td><td>见 04 第 5 问</td></tr><tr><td class="n">11</td><td><b>用户旅程</b></td><td>发布节点 → 视频用途 → 付费触发点</td><td>见 01 ①</td></tr><tr><td class="n">12</td><td><b>待办任务（JTBD）</b></td><td>买家要的是「发布那天有一支讲清楚的片子」</td><td>见 01 重写需求</td></tr><tr><td class="n">13</td><td><b>峰终定律</b></td><td>结果画面停留和片尾决定记忆点</td><td>见 05 结构</td></tr><tr><td class="n">14</td><td><b>认知负荷</b></td><td>一个镜头只讲一件事，字幕每秒 ≤ 5 字</td><td>见 05 检查</td></tr><tr><td class="n">15</td><td><b>信噪比</b></td><td>去掉等待，但标出来</td><td>见 t3 / t5</td></tr><tr><td class="n">16</td><td><b>系统思维</b></td><td>分镜、录屏、渲染、检查是一条链</td><td>见 03 统一样题</td></tr><tr><td class="n">17</td><td><b>冗余与降级</b></td><td>FFmpeg 和 Remotion 两条渲染路线</td><td>见 03 Top 3</td></tr><tr><td class="n">18</td><td><b>测量即管理</b></td><td>剪切点、聚焦、文字大小都量化</td><td>见 t3</td></tr><tr><td class="n">19</td><td><b>风险对冲</b></td><td>模板和轻定制两条线，先验证哪条有人问</td><td>见 01 ③</td></tr><tr><td class="n">20</td><td><b>预演（事前验尸）</b></td><td>假设 7 天零咨询，原因清单写在止损线旁</td><td>见 01 ④</td></tr></tbody></table></div><h3>补充模型</h3><ul><li><b>节拍网格</b>：剪切点落在 60/BPM 的整数倍上，画面和音乐同步，返工时也好对齐</li><li><b>提前量</b>：缩放关键帧比点击早 0.1 秒，抵消录制延迟和观众反应时间</li><li><b>比例不是缩放</b>：9:16 要重新决定缩放和字幕位置，不能直接缩小</li><li><b>可重录</b>：录屏脚本让「改一句文案」变成重跑一次脚本</li><li><b>诚实剪辑</b>：跳过的等待要说明，否则买家的用户会觉得被骗</li><li><b>确定性渲染</b>：同一份分镜两种引擎渲染，聚焦差 ≤ 5 px，说明参数可移植</li></ul></div></section><section id="rounds"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 09</span><header class="sh"><span class="no">09</span><div><h2>去 AI 味：5 轮迭代记录</h2><p class="lead">每轮写发现、改动和检查结果。检查由脚本或截图完成，原始记录见 iterations/ROUND_LOG.md。</p></div></header><ol class="rounds"><li><b>R1 · 缩放对错了位置</b><p>发现：t3 第一版渲染后抽帧查看：第 2、3 次点击时画面停在左上和中部，「导出到待办」按钮根本不在画面里；脚本报告 3 个点击里只在 1 个找到波纹。原因是先把录屏放大 2 倍再做 zoompan（减少抖动），但缩放中心还用的是 1280×720 下的点击坐标。</p><p>改动：缩放中心统一乘以放大倍数 UP；把「是否在画面中心」改成「和夹边后的理想位置差多少像素」，贴边的目标（第 1 次点击在左侧栏）不再被误判。</p><p class="mono small">检查：python3 trials/t3_ffmpeg.py + 抽帧目检 → 找到波纹 1/3 → 3/3，与理想位置偏差 ≤ 22 px；Remotion 版与之相差 ≤ 5 px</p></li><li><b>R2 · 竖版不是把横版缩小</b><p>发现：9:16 第一版：片头「42 分钟会议，整理成 3 条待办」52 px 一行超出 720 宽，两头被裁掉；录屏缩到 720 宽后，原来 15 px 的正文只有 8.4 px，手机上看不清。</p><p>改动：竖版片头按逗号断成两行；竖版基础缩放 1.35×、聚焦 2.2×（横版 1.0× / 1.7×），字幕放大到 46 px 并放在画面下方安全区；生成器的 9:16 分镜同步用这组倍率。</p><p class="mono small">检查：python3 trials/t3_ffmpeg.py（verticalMinTextPx）+ 抽帧目检 → 竖版正文 8.4 px → 11.4 px（常态）/ 18.6 px（聚焦）；片头不再溢出</p></li><li><b>R3 · 生成器的检查自己报错</b><p>发现：t1 第一次 16/18：60 秒版（90 BPM，一拍 0.6667 秒）15 种组合全部报「7 个剪切点不在拍上」，其实是我把镜头起点四舍五入到 0.01 秒后再和拍长比较；另外首屏标签红底深字，axe 报对比度不足。</p><p>改动：落拍检查改为容差半帧（1/60 秒），并新增一条「每拍等于几帧（30 fps）」：120 / 100 / 90 BPM 分别是 15 / 18 / 20 帧，都能落在整帧上；首屏标签改成深红底白字。</p><p class="mono small">检查：node trials/t1_tool.mjs（45 种组合 + axe 3 个状态 + 反向对照） → 16/18 → 18/18；axe 1 → 0；反向对照仍能检出无名按钮</p></li><li><b>R4 · 剪辑要诚实：等待和结果</b><p>发现：t5 用 auto-editor 按运动量粗剪，3.31 秒等待只留 1.27 秒，但「已导出 3 条待办」的提示也被剪到只剩 0.36 秒；t3 里同一界面内的跳剪，场景检测找不到（3 个剪切点只检出 2 个），观众也看不出这里少了 2.6 秒。</p><p>改动：t3 的结果镜头角上加「已剪掉 2.6 秒等待」；生成器检查里加「结果停留 ≥ 1.5 秒」，并在每类产品写明等待怎么处理（剪掉加角标 / 保留真实延迟）；交付清单加一条「不把加载剪成瞬间完成」。</p><p class="mono small">检查：python3 trials/t5_autoeditor.py；node trials/t1_tool.mjs（45 种组合的结果停留） → 45/45 组合结果停留 ≥ 1.5 秒；样片 S3 前 1.8 秒有角标</p></li><li><b>R5 · 首屏与文案</b><p>发现：截图检查：标题在 1280 宽下断成「缺的是第 3 秒的结 / 果」，最后一个字单独成行；两支样片封面是黑的（片头从黑场淡入）；分镜表钩子一栏写成「结果画面：先给结果：…」。文案扫描：标题「录屏不缺，缺的是…」和第 02 节「区别不在…而在…」都是对仗套句。</p><p>改动：标题改为「第 3 秒，先让人看到结果」，并禁止在桌面宽度下断行；从成片第 1.4 秒抽帧做封面；钩子画面去掉重复的「先给结果」；第 02、06 节三处对仗句改成直接陈述。</p><p class="mono small">检查：node trials/shot15.mjs 截图 + python 套话扫描（40 个词 + 4 种句式） → 孤字 1 → 0；封面黑屏 2 → 0；对仗套句 4 → 0；套话词只剩「完美主义」（专有说法）、表头「核心机制」和风险表里引用的「高级感」</p></li></ol></div></section><section id="verify" class="verify"><div class="pg"><span class="frame-no" aria-hidden="true">FRAME 10</span><header class="sh"><span class="no">10</span><div><h2>价值、有效性与数据验证</h2><p class="lead">本页是全站唯一的验证说明页。</p></div></header><h3>这个网站的价值</h3>
-<ul><li>把方向 15 从「卖动效模板」改写成「换录屏就能出片的叙事模板」：分镜结构、可重录的录屏脚本、自动聚焦、按拍剪切、一次出两种比例。</li><li>提供一个可用的分镜生成器：选产品类型、时长和比例，生成镜头、时长、字幕、转场和节拍点，浏览器里实时预览，可导出 WebM 预览和 JSON / Markdown。</li><li>放了两支本机渲染的样片（16:9、9:16），录的是自制的虚构产品，音轨是合成节拍。</li><li>说明和 08（组件动效）、12（动效素材）的分工：本方向管一支片子的叙事和剪辑。</li></ul>
-<h3>有效性怎么验证</h3>
-<div class="tw"><table class="ledger"><thead><tr><th class="n">#</th><th>要验证什么</th><th>指标</th><th>数据从哪里来</th><th>当前状态</th></tr></thead><tbody><tr><td class="n">01</td><td>录屏能对齐</td><td>点击波纹 3/3 检测到，比日志晚 67–88 ms</td><td>trials/t2_out.json</td><td>已实测</td></tr><tr><td class="n">02</td><td>聚焦跟得上点击</td><td>3/3 在缩放画面内，偏差 ≤ 22 px；Remotion 版相差 ≤ 5 px</td><td>t3 / t4</td><td>已实测</td></tr><tr><td class="n">03</td><td>剪切点落拍</td><td>场景检测 2/3（同界面跳剪不可检测）</td><td>t3</td><td>已实测</td></tr><tr><td class="n">04</td><td>竖版可读</td><td>9:16 正文 11.4 px（常态）/ 18.6 px（聚焦）</td><td>t3</td><td>已实测</td></tr><tr><td class="n">05</td><td>网页工具可用</td><td>18/18 项检查，axe 违规 0</td><td>t1</td><td>已实测</td></tr><tr><td class="n">06</td><td>真实买家能跑通</td><td>买家用自己的产品按 README 跑一遍并计时</td><td>待测</td><td>未开始</td></tr><tr><td class="n">07</td><td>有人愿意付费</td><td>7 天咨询 / 购买意向</td><td>平台后台（本人查看）</td><td>未上架</td></tr></tbody></table></div>
-<h3>必要性怎么判断</h3>
-<ul><li>已知证据（需求原文，邻近直接证据）：媒体报道陈永仁做 AI 视频定制，累计 3000 余条订单（媒体 + 平台口径）；小红书「王旋的成长日记」信息流剪辑 1 对 1 + 作品集 399 元，累计 696（第三方榜单「累计已售」口径）。</li><li>未知：「产品演示 / 发布动效」细分没有单独成交样本；模板和轻定制哪个更受欢迎。成功线与止损线见 01 ④，都是建议值。</li></ul>
-<h3>数据、版权与隐私</h3>
-<ul><li>样片录的是自制的虚构产品「小记」（trials/demo-app），界面、文案、人名都是编的；没有使用任何真实产品的录屏。</li><li>音轨是 FFmpeg aevalsrc 合成的节拍；字幕字体是 Noto Sans CJK（SIL OFL 1.1）。</li><li>3 张示意图为 AI 生成，已标注。</li><li>生成器和预览都在浏览器本地运行，不上传任何内容。</li><li>Remotion 许可：个人和 ≤3 名员工的营利组织免费；本页的 Remotion 试跑属于个人使用。</li></ul>
-<h3>证据口径</h3>
-<ul><li>GitHub 数据取自 2026-12-17 06:54–06:55（上海时间）的查询，Stars 会变化。</li><li>渲染耗时为本机单次运行（无 GPU），不同机器会有差异；Playwright 录像为 25 fps。</li><li>定价、时长、倍率、阈值都是建议值或推断，已在原处标注。</li></ul><p class="small">文件：<a href="report.md">report.md</a> · <a href="samples/storyboard-rules.json">storyboard-rules.json</a> · <a href="samples/storyboard-sample.json">storyboard-sample.json</a> · <a href="trials/t1_out.json">t1</a> · <a href="trials/t2_out.json">t2</a> · <a href="trials/t3_out.json">t3</a> · <a href="trials/t4_out.json">t4</a> · <a href="trials/t5_out.json">t5</a> · <a href="samples/verified-repos.json">verified-repos.json</a></p></div></section>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sidebiz 15 · 产品演示视频模板｜第 3 秒，先让人看到结果</title>
+<meta name="description" content="一套换录屏就能出片的产品演示视频模板：12.6 秒样片、分镜生成器、可重录录屏脚本、自动缩放、按拍剪切，一次出 16:9 / 9:16 / 1:1；附 20 个开源项目实测、50 个设计参考与全球对照。">
+<link rel="canonical" href="https://wulinjun007.github.io/sidebiz-15-product-demo-video-templates/">
+<meta name="theme-color" content="#060607">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sidebiz 15 · 产品演示视频模板">
+<meta property="og:description" content="第 3 秒，先让人看到结果。12.6 秒样片、分镜生成器与一套换录屏就能出片的演示视频模板。">
+<meta property="og:url" content="https://wulinjun007.github.io/sidebiz-15-product-demo-video-templates/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://wulinjun007.github.io/sidebiz-15-product-demo-video-templates/media/poster-16x9.jpg">
+<meta name="twitter:image" content="https://wulinjun007.github.io/sidebiz-15-product-demo-video-templates/media/poster-16x9.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060607'/%3E%3Crect x='13' y='18' width='7' height='28' rx='3.5' fill='%23ff4f38'/%3E%3Crect x='27' y='18' width='24' height='6' rx='3' fill='%23f5f5f7'/%3E%3Crect x='27' y='29' width='17' height='6' rx='3' fill='%23f5f5f7'/%3E%3Crect x='27' y='40' width='21' height='6' rx='3' fill='%23f5f5f7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="Sidebiz 15 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28"><rect width="28" height="28" rx="7" fill="#17171a"/><rect x="6" y="7" width="3" height="14" rx="1.5" fill="#ff4f38"/><rect x="11.5" y="7" width="10.5" height="3" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="12.5" width="7.5" height="3" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="18" width="9" height="3" rx="1.5" fill="#f5f5f7"/></svg></span>
+      <span class="brand-name">Sidebiz <span class="brand-num">15</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#sample">样片</a>
+      <a href="#kit">模板</a>
+      <a href="#studio">生成器</a>
+      <a href="#repos">开源项目</a>
+      <a href="#design">设计规范</a>
+      <a href="#archive">研究档案</a>
+    </div>
+    <div class="nav-actions">
+      <a class="nav-cta" href="#studio">生成分镜</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="打开导航菜单"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section id="top" class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-copy">
+    <h1>第 3 秒，<span class="nowrap">先让人看到结果。</span></h1>
+    <p class="hero-lead">产品演示片不是把操作录一遍。先用 12.6 秒让人看到「它能做成什么」，再讲怎么做。一套换录屏就能出片的叙事模板：分镜、录屏脚本、自动缩放、节拍剪切、三种比例。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#studio">打开分镜生成器 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-ghost" href="#sample"><svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg> 看 12.6 秒样片</a>
+    </div>
+  </div>
+
+  <div class="wrap hero-stage-wrap">
+    <div class="hero-stage">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <figure class="screen screen-hero" aria-label="小记 16:9 样片循环预览">
+        <div class="screen-bar">
+          <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="screen-title">小记 · 12.6 秒发布片</span>
+          <span class="screen-meta"><span class="rec-dot" aria-hidden="true"></span> 16:9 · 100 BPM</span>
+        </div>
+        <div class="screen-media">
+          <video id="heroVideo" class="hero-video" muted loop playsinline preload="metadata" poster="media/poster-16x9.jpg" aria-label="小记 16:9 样片静音循环预览">
+            <source src="media/sample-16x9.mp4" type="video/mp4">
+            <track kind="captions" srclang="zh" label="中文字幕" src="media/sample.vtt">
+          </video>
+        </div>
+        <div class="screen-timeline" aria-hidden="true">
+          <div class="tl-track" id="heroTrack">
+            <span class="tl-seg">钩子</span><span class="tl-seg">演示</span><span class="tl-seg">结果</span><span class="tl-seg">收尾</span>
+            <span class="tl-head" id="heroHead"></span>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="phone phone-hero" aria-label="小记 9:16 样片循环预览">
+        <video id="heroVideoV" muted loop playsinline preload="metadata" poster="media/poster-9x16.jpg" tabindex="-1" aria-hidden="true">
+          <source src="media/sample-9x16.mp4" type="video/mp4">
+        </video>
+      </figure>
+
+      <div class="hero-chip chip-a" aria-hidden="true"><b>0.1s</b><span>缩放比点击更早开始</span></div>
+      <div class="hero-chip chip-b" aria-hidden="true"><b>2.6s</b><span>剪掉等待，角标说明</span></div>
+    </div>
+  </div>
+
+  <div class="wrap hero-stats-wrap">
+    <dl class="hero-stats">
+      <div><dt>12.6 <small>秒</small></dt><dd>4 个镜头 · 100 BPM · 一份分镜</dd></div>
+      <div><dt>6.1 <small>秒</small></dt><dd>FFmpeg 渲染 16:9 + 9:16 两版</dd></div>
+      <div><dt>20 <small>个</small></dt><dd>GitHub 项目核验 · 4 个本机实测</dd></div>
+      <div><dt>50 <small>个</small></dt><dd>高星设计 / 组件 / 动效仓库参考</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================== SAMPLE ============================== -->
+<section id="sample" class="section section-sample">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>12.6 秒，四个镜头，<br class="br-wide">先给结果，再讲过程。</h2>
+      <p class="lead">点任意镜头跳转，16:9 与 9:16 同步播放。两版来自同一份分镜 JSON 和同一组缩放关键帧；竖版重新调了缩放倍率与字幕安全区，不是把横版缩小。</p>
+    </header>
+
+    <div class="sample-grid">
+      <div class="sample-main">
+        <div class="sample-screen" id="sampleScreen">
+          <video id="mainVideo" data-vid="v16" muted playsinline preload="metadata" poster="media/poster-16x9.jpg" aria-label="小记 16:9 样片，12.6 秒">
+            <source src="media/sample-16x9.mp4" type="video/mp4">
+            <track kind="captions" srclang="zh" label="中文字幕" src="media/sample.vtt">
+          </video>
+          <button class="big-play" id="bigPlay" type="button" aria-label="播放样片">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          </button>
+          <div class="sample-badge" aria-hidden="true"><span class="rec-dot"></span> 小记 · 虚构产品示例</div>
+        </div>
+
+        <div class="player-bar">
+          <button class="pbtn pbtn-play" id="playPause" type="button" aria-label="播放样片" aria-pressed="false">
+            <svg class="ic-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.2v11.6L13.5 8z" fill="currentColor"/></svg>
+            <svg class="ic-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.2" y="2.5" width="3.4" height="11" rx="1" fill="currentColor"/><rect x="9.4" y="2.5" width="3.4" height="11" rx="1" fill="currentColor"/></svg>
+          </button>
+          <span class="ptime" id="timecode">0:00 / 0:12</span>
+          <div class="sample-track" id="sampleTimeline" role="slider" tabindex="0" aria-label="样片进度" aria-valuemin="0" aria-valuemax="12.6" aria-valuenow="0" aria-valuetext="0.0 秒">
+            <div class="st-fill" id="stFill"></div>
+            <span class="st-mark" style="left:0%"></span>
+            <span class="st-mark" style="left:19.05%"></span>
+            <span class="st-mark" style="left:47.62%"></span>
+            <span class="st-mark" style="left:80.95%"></span>
+            <span class="st-knob" id="stKnob"></span>
+          </div>
+          <button class="pbtn" id="muteToggle" type="button" aria-label="打开声音" aria-pressed="false">
+            <svg class="ic-muted" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M2.5 6.5h2.8L8.5 4v10L5.3 11.5H2.5z" fill="currentColor"/><path d="M11.2 6.8l4 4.4m0-4.4l-4 4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg class="ic-sound" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M2.5 6.5h2.8L8.5 4v10L5.3 11.5H2.5z" fill="currentColor"/><path d="M11 6.2a3 3 0 010 5.6M13 4.2a5.6 5.6 0 010 9.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <button class="pbtn pbtn-text" id="openSlides" type="button" aria-label="打开全屏拉片">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>全屏拉片</span>
+          </button>
+        </div>
+
+        <div class="chapters" aria-label="分镜镜头">
+          <button class="chap is-active" type="button" data-start="0" data-slide="0" aria-current="true">
+            <span class="chap-thumb"><img src="media/frames/s1.jpg" width="1280" height="720" loading="lazy" alt=""><span class="chap-dur">2.4s</span></span>
+            <span class="chap-body"><span class="chap-kicker">S1 · 钩子</span><b>42 分钟会议 → 3 条待办</b><span class="chap-line">先放结果，片名压在上面</span></span>
+          </button>
+          <button class="chap" type="button" data-start="2.4" data-slide="1">
+            <span class="chap-thumb"><img src="media/frames/s2.jpg" width="1280" height="720" loading="lazy" alt=""><span class="chap-dur">3.6s</span></span>
+            <span class="chap-body"><span class="chap-kicker">S2 · 演示</span><b>选会议 → 点「一键整理」</b><span class="chap-line">两次点击，缩放提前 0.1s</span></span>
+          </button>
+          <button class="chap" type="button" data-start="6.0" data-slide="2">
+            <span class="chap-thumb"><img src="media/frames/s3.jpg" width="1280" height="720" loading="lazy" alt=""><span class="chap-dur">4.2s</span></span>
+            <span class="chap-body"><span class="chap-kicker">S3 · 结果</span><b>3 条待办，负责人都在</b><span class="chap-line">剪掉 2.6s 等待，加角标说明</span></span>
+          </button>
+          <button class="chap" type="button" data-start="10.2" data-slide="3">
+            <span class="chap-thumb"><img src="media/frames/s4.jpg" width="1280" height="720" loading="lazy" alt=""><span class="chap-dur">2.4s</span></span>
+            <span class="chap-body"><span class="chap-kicker">S4 · 收尾</span><b>小记 · 虚构产品示例</b><span class="chap-line">产品名 + 一句说明</span></span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="sample-side" aria-label="竖版样片与规格">
+        <figure class="phone phone-sample">
+          <video id="vertVideo" data-vid="v9" muted playsinline preload="metadata" poster="media/poster-9x16.jpg" aria-label="小记 9:16 竖版样片，12.6 秒">
+            <source src="media/sample-9x16.mp4" type="video/mp4">
+            <track kind="captions" srclang="zh" label="中文字幕" src="media/sample.vtt">
+          </video>
+        </figure>
+        <div class="ratio-note">
+          <h3>同一份分镜，两种比例</h3>
+          <dl class="ratio-specs">
+            <div><dt>16:9</dt><dd>1280×720 · 基础 1.0× · 聚焦 1.7×</dd></div>
+            <div><dt>9:16</dt><dd>720×1280 · 基础 1.35× · 聚焦 2.2×</dd></div>
+            <div><dt>结果停留</dt><dd>4.2 秒（S3）· 要求 ≥ 1.5 秒</dd></div>
+            <div><dt>剪辑</dt><dd>3 个剪切点落拍 · 场景检测误差 0ms ×2</dd></div>
+          </dl>
+          <p class="micro">录的是虚构产品「小记」，界面与文案均为编造；音轨由 FFmpeg 合成；字幕字体 Noto Sans CJK（OFL）。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== KIT / BENTO ============================== -->
+<section id="kit" class="section section-kit">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>一套模板，六件东西。</h2>
+      <p class="lead">不是滤镜包。是结构、录屏、缩放、剪辑、比例和检查。拿走任何一件，另外五件都会变弱。</p>
+    </header>
+
+    <div class="bento">
+      <article class="bento-card span-7 bento-structure reveal">
+        <div class="card-copy">
+          <h3>叙事结构</h3>
+          <p>15 / 30 / 60 秒各有一套拍数结构。每一格先定「让观众看到什么」，录屏只是填进「演示」那几格。</p>
+        </div>
+        <div class="structure-demo">
+          <div class="seg-tabs" role="group" aria-label="切换分镜结构时长">
+            <button type="button" class="seg-tab is-on" data-struct="15" aria-pressed="true">15 秒</button>
+            <button type="button" class="seg-tab" data-struct="30" aria-pressed="false">30 秒</button>
+            <button type="button" class="seg-tab" data-struct="60" aria-pressed="false">60 秒</button>
+          </div>
+          <div class="struct-bar" id="structBar" aria-hidden="true"></div>
+          <p class="struct-meta" id="structMeta" aria-live="polite">120 BPM · 30 拍 · 4 个镜头</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-5 bento-zoom reveal">
+        <div class="card-copy">
+          <h3>点击跟随缩放</h3>
+          <p>光标、波纹、缩放中心和提前量都由事件日志算出来。缩放比点击早 0.1 秒开始，画面不追着光标跑。</p>
+        </div>
+        <div class="zoom-demo" aria-hidden="true">
+          <div class="zw-viewport">
+            <div class="zw-canvas">
+              <div class="zw-side"><i></i><i></i><i></i><i></i></div>
+              <div class="zw-main">
+                <div class="zw-head"></div>
+                <div class="zw-card"><i></i><i></i><i></i></div>
+                <div class="zw-actions"><span class="zw-btn">一键整理</span><span class="zw-btn2">重新转写</span></div>
+              </div>
+              <span class="zw-cursor"></span>
+              <span class="zw-ripple"></span>
+            </div>
+          </div>
+          <div class="zw-badge"><b>1.7×</b><span>提前 0.1s 开始缩放</span></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 bento-ratios reveal">
+        <div class="card-copy">
+          <h3>一次出三种比例</h3>
+          <p>同一份分镜出 16:9、9:16、1:1。竖版重排安全区和缩放倍率，不是等比缩小。</p>
+        </div>
+        <div class="ratios-visual" aria-hidden="true">
+          <div class="ratio-frame r169"><span class="rf-ui"><i></i><i></i><i></i></span><em>16:9</em></div>
+          <div class="ratio-frame r916"><span class="rf-ui"><i></i><i></i><i></i></span><em>9:16</em></div>
+          <div class="ratio-frame r11"><span class="rf-ui"><i></i><i></i><i></i></span><em>1:1</em></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 bento-beats reveal">
+        <div class="card-copy">
+          <h3>按拍剪切</h3>
+          <p>120 / 100 / 90 BPM，一拍分别等于 15 / 18 / 20 帧（30 fps）。三个剪切点全部落在拍上。</p>
+        </div>
+        <div class="beats-visual" aria-hidden="true">
+          <div class="beat-strip" id="beatStrip"><span class="beat-scan"></span></div>
+          <div class="beat-meta"><span>100 BPM</span><span>0.60s / 拍</span><span>18 帧 / 拍</span></div>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 bento-script reveal">
+        <div class="card-copy">
+          <h3>可重录的录屏脚本</h3>
+          <p>Playwright 驱动你的产品，注入光标和点击波纹，事件日志直接变关键帧。改一句文案，重跑一次。</p>
+        </div>
+        <div class="code-window" aria-hidden="true">
+          <div class="code-top"><span>record-demo.mjs</span><span>Playwright</span></div>
+<pre><code><span class="c-k">const</span> page = <span class="c-k">await</span> ctx.<span class="c-f">newPage</span>();
+<span class="c-k">await</span> page.<span class="c-f">click</span>(<span class="c-s">'text=一键整理'</span>);
+<span class="c-c">// 记录点击坐标 + 时刻；闪帧对齐零点</span></code></pre>
+        </div>
+      </article>
+
+      <article class="bento-card span-12 bento-checks reveal">
+        <div class="checks-head">
+          <h3>渲染前，先过 6 道检查</h3>
+          <p>自动检查能测的部分，剩下的交给人在手机上审片。</p>
+        </div>
+        <ul class="check-rail">
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>剪切点落拍</b><span>45 / 45 组合通过</span></div></li>
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>结果停留 ≥ 1.5s</b><span>45 / 45 组合通过</span></div></li>
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>聚焦跟得上点击</b><span>3 / 3 · 偏差 ≤ 22px</span></div></li>
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>竖版正文可读</b><span>聚焦时 18.6px</span></div></li>
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>字幕阅读速度</b><span>超 5 字 / 秒会提示</span></div></li>
+          <li><span class="ck-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M3 8.4l3.2 3.2L13 4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>页面可访问性</b><span>18 / 18 · axe 0 违规</span></div></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== STUDIO / GENERATOR ============================== -->
+<section id="studio" class="section section-studio">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>在浏览器里，先出一版分镜。</h2>
+      <p class="lead">不用登录、不上传素材。选产品类型、时长和比例，拿到一份能直接交给录屏脚本的分镜；预览、自检、导出 JSON / Markdown 都在这一页完成。</p>
+    </header>
+
+    <ol class="steps" aria-label="模板使用步骤">
+      <li><span class="step-n">01</span><div><b>选结构</b><span>生成分镜 JSON，改钩子和字幕</span></div></li>
+      <li><span class="step-n">02</span><div><b>录一遍</b><span>Playwright 驱动你的产品，可重录</span></div></li>
+      <li><span class="step-n">03</span><div><b>出两版</b><span>FFmpeg / Remotion 按拍渲染 16:9 + 9:16</span></div></li>
+    </ol>
+
+    <div class="studio-card">
+      <div class="studio-controls">
+        <div class="ctrl-head"><h3>分镜配置</h3><span class="ctrl-hint">本地运行 · 即时更新</span></div>
+        <form id="genForm" onsubmit="return false" aria-label="分镜参数">
+          <fieldset class="seg-group">
+            <legend>产品类型</legend>
+            <div class="seg-list">
+              <label class="seg-opt"><input type="radio" name="ptype" value="ai" checked><span>AI 工具 / SaaS</span></label>
+              <label class="seg-opt"><input type="radio" name="ptype" value="app"><span>移动 App</span></label>
+              <label class="seg-opt"><input type="radio" name="ptype" value="case"><span>设计作品集案例</span></label>
+              <label class="seg-opt"><input type="radio" name="ptype" value="hmi"><span>座舱 HMI 概念</span></label>
+              <label class="seg-opt"><input type="radio" name="ptype" value="dev"><span>开发者工具 / CLI</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-group">
+            <legend>时长</legend>
+            <div class="seg-list seg-row">
+              <label class="seg-opt"><input type="radio" name="dur" value="15"><span>15 秒<small>120 BPM · 30 拍</small></span></label>
+              <label class="seg-opt"><input type="radio" name="dur" value="30" checked><span>30 秒<small>100 BPM · 50 拍</small></span></label>
+              <label class="seg-opt"><input type="radio" name="dur" value="60"><span>60 秒<small>90 BPM · 90 拍</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="seg-group">
+            <legend>比例</legend>
+            <div class="seg-list seg-row">
+              <label class="seg-opt"><input type="radio" name="ratio" value="16:9" checked><span>16:9<small>官网 / B 站 / 投屏</small></span></label>
+              <label class="seg-opt"><input type="radio" name="ratio" value="9:16"><span>9:16<small>小红书 / 视频号 / 抖音</small></span></label>
+              <label class="seg-opt"><input type="radio" name="ratio" value="1:1"><span>1:1<small>信息流 / 作品集封面</small></span></label>
+            </div>
+          </fieldset>
+          <p class="ctrl-note">剪切点自动落在节拍上：一拍 = 60 ÷ BPM 秒。时长、倍率与阈值均为建议值。</p>
+        </form>
+        <div class="ctrl-summary" aria-live="polite"><span class="sum-dot" aria-hidden="true"></span><p id="genSum"></p></div>
+      </div>
+
+      <div class="studio-stage">
+        <div class="preview-wrap">
+          <div class="preview-top"><span class="live-pill"><i aria-hidden="true"></i>实时预览</span><span class="preview-meta">抽象界面 · 非真实产品</span></div>
+          <div class="preview"><canvas id="pv" width="960" height="540" role="img" aria-label="分镜预览"></canvas></div>
+          <div class="beats" id="beats" aria-hidden="true"></div>
+          <div class="transport">
+            <div class="transport-left">
+              <button type="button" class="tbtn tbtn-primary" id="pBtn" aria-pressed="false">▶ 播放</button>
+              <button type="button" class="tbtn" id="rBtn">↺ 从头</button>
+              <span class="tc" id="tc" aria-live="off"></span>
+            </div>
+            <div class="transport-right">
+              <button type="button" class="tbtn tbtn-accent" id="xBtn">导出 WebM 预览</button>
+            </div>
+          </div>
+          <p class="xmsg" id="xMsg" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="studio-output">
+        <div class="out-bar">
+          <div class="out-tabs" role="tablist" aria-label="分镜输出">
+            <button role="tab" id="tab-sb" aria-controls="o-sb" aria-selected="true" tabindex="0">分镜表</button>
+            <button role="tab" id="tab-chk" aria-controls="o-chk" aria-selected="false" tabindex="-1">检查</button>
+            <button role="tab" id="tab-exp" aria-controls="o-exp" aria-selected="false" tabindex="-1">导出参数</button>
+          </div>
+          <div class="out-dl">
+            <button type="button" class="tbtn" id="dlMd">下载 Markdown</button>
+            <button type="button" class="tbtn" id="dlJson">下载 JSON</button>
+          </div>
+        </div>
+        <div class="panel" id="o-sb" role="tabpanel" aria-labelledby="tab-sb"></div>
+        <div class="panel" id="o-chk" role="tabpanel" aria-labelledby="tab-chk" hidden></div>
+        <div class="panel" id="o-exp" role="tabpanel" aria-labelledby="tab-exp" hidden></div>
+      </div>
+    </div>
+    <p class="studio-foot">生成器里的界面是抽象色块，不是任何真实产品。正式成片由仓库里的 FFmpeg / Remotion 脚本渲染，步骤见 <a href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates#readme" target="_blank" rel="noopener">README</a>。导出 WebM 为浏览器实时录制，仅作预览；正式成片请渲染 MP4。</p>
+  </div>
+</section>
+
+<!-- ============================== REPOS + GLOBAL ============================== -->
+<section id="repos" class="section section-repos">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>20 个开源项目，<br class="br-wide">只有 4 个通过本机实测。</h2>
+      <p class="lead">同一道题：用「小记」做一支 12.6 秒、100 BPM 的 16:9 发布片，再出一版 9:16。每个仓库都核验了 Stars、许可证和最新 commit；Top 3 与 auto-editor 在本机实跑。</p>
+    </header>
+
+    <div class="repo-stats">
+      <div><b>20</b><span>项目核验 · 30 个候选中选出</span></div>
+      <div><b>4</b><span>本机实测：Top 3 + auto-editor</span></div>
+      <div><b>3</b><span>可接手「录制 / 剪辑渲染 / 检查」三段</span></div>
+      <div><b>≤ 5 <small>px</small></b><span>FFmpeg 与 Remotion 聚焦最大差</span></div>
+    </div>
+
+    <div class="top-repos" id="topRepos"></div>
+
+    <div class="repos-explorer">
+      <div class="explorer-head">
+        <h3>完整排名</h3>
+        <div class="filters" id="repoFilters" role="group" aria-label="按类型筛选开源项目">
+          <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">全部 20</button>
+          <button type="button" class="filter" data-filter="tested" aria-pressed="false">本机实测 4</button>
+          <button type="button" class="filter" data-filter="代码驱动" aria-pressed="false">代码驱动</button>
+          <button type="button" class="filter" data-filter="录屏" aria-pressed="false">录屏</button>
+          <button type="button" class="filter" data-filter="剪辑转码" aria-pressed="false">剪辑转码</button>
+          <button type="button" class="filter" data-filter="字幕" aria-pressed="false">字幕</button>
+          <button type="button" class="filter" data-filter="非线编" aria-pressed="false">非线编</button>
+          <button type="button" class="filter" data-filter="网页动效" aria-pressed="false">网页动效</button>
+        </div>
+      </div>
+      <div class="repo-list" id="repoList"></div>
+      <p class="repo-source">数据：<a href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates/blob/main/samples/raw-info.json" target="_blank" rel="noopener">raw-info.json</a> / <a href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates/blob/main/samples/ranked-repos.json" target="_blank" rel="noopener">ranked-repos.json</a> · 检索于 2026-12-17 06:54–06:55（上海时间）· Stars 会变化。评分权重：业务适配 40 + 协同 30 + 追踪 20 + 维护许可 10。</p>
+    </div>
+
+    <div class="global-block" id="global">
+      <header class="section-head section-head-sub">
+        <h2>全球同类产品，<br class="br-wide">分别在解决哪一段。</h2>
+        <p class="lead">把全球产品拆成几类：把录屏变好看、把演示变可点、把发布片当作品。这套模板站在「录屏成片」与「叙事模板」之间：不替代交互 demo，也不靠 AI 生成画面。</p>
+      </header>
+      <div class="global-grid" id="globalGrid"></div>
+      <p class="repo-source">产品定位来自各官网公开页面，检索于 2026-12-17；只比较定位，不比较价格。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== DESIGN SYSTEM ============================== -->
+<section id="design" class="section section-design">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>把「AI 味」拆成<br class="br-wide">可以检查的项。</h2>
+      <p class="lead">我们翻了 GitHub 上 50 个高星设计系统、组件库与动效仓库，把共识收敛成这套页面的 10 条规矩。不做紫蓝渐变，不堆漂浮光球，不用装饰性动效填空。</p>
+    </header>
+
+    <div class="design-grid">
+      <div class="specimens">
+        <article class="spec-card spec-color reveal">
+          <div class="spec-head"><h3>颜色</h3><span>1 个信号色 · 1 个通过色</span></div>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#060607"></i><b>Obsidian</b><span>#060607</span></div>
+            <div class="swatch"><i style="background:#131316"></i><b>Graphite</b><span>#131316</span></div>
+            <div class="swatch"><i style="background:#f5f5f7"></i><b>Paper</b><span>#F5F5F7</span></div>
+            <div class="swatch"><i style="background:#ff4f38"></i><b>Signal</b><span>#FF4F38</span></div>
+            <div class="swatch"><i style="background:#30d158"></i><b>Verify</b><span>#30D158</span></div>
+          </div>
+          <p>录制红只做标记：拍点、剪点、记录。通过绿只报结果；其余层级交给黑白灰与留白。</p>
+        </article>
+        <article class="spec-card spec-type reveal">
+          <div class="spec-head"><h3>字体</h3><span>SF Pro / 苹方 · 系统字体</span></div>
+          <div class="type-sample">先给结果。</div>
+          <div class="type-meta">
+            <div><b>Display</b><span>clamp 48–92px · 700 · −0.04em</span></div>
+            <div><b>Body</b><span>17–20px · 400 · 1.65</span></div>
+            <div><b>Mono</b><span>SF Mono / Menlo · 数据与命令</span></div>
+          </div>
+        </article>
+        <article class="spec-card spec-motion reveal">
+          <div class="spec-head"><h3>动效</h3><span>只动 transform / opacity</span></div>
+          <div class="motion-demo">
+            <svg viewBox="0 0 240 100" width="240" height="100" aria-hidden="true">
+              <path d="M4 94H236M4 94V6" stroke="currentColor" stroke-opacity=".18" fill="none"/>
+              <path d="M4 94V32M4 94V62" stroke="currentColor" stroke-opacity=".08" fill="none"/>
+              <path d="M4 94C54 12 92 8 236 7" fill="none" stroke="#ff4f38" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="4" cy="94" r="4" fill="#ff4f38"/><circle cx="236" cy="7" r="4" fill="#ff4f38"/>
+            </svg>
+            <dl class="motion-specs">
+              <div><dt>曲线</dt><dd>cubic-bezier(.22, 1, .36, 1)</dd></div>
+              <div><dt>UI</dt><dd>180–260 ms</dd></div>
+              <div><dt>入场</dt><dd>520 ms · 16 px 位移</dd></div>
+              <div><dt>降级</dt><dd>prefers-reduced-motion：停</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <ol class="rules">
+        <li><span>01</span><div><b>一屏只说一件事</b><p>产品界面是主角；标题、说明、数据各司其职，不抢同一视线。</p></div></li>
+        <li><span>02</span><div><b>不用紫蓝渐变和漂浮光球</b><p>层次来自材质、发丝线与留白；深色页面只留一束克制的暖光。</p></div></li>
+        <li><span>03</span><div><b>标题里不涂彩色词</b><p>强调靠字号、字重和留白，不靠给半个标题上色。</p></div></li>
+        <li><span>04</span><div><b>标题上方不放装饰性小标签</b><p>标签只给真实元数据：时长、帧率、数据来源与状态。</p></div></li>
+        <li><span>05</span><div><b>圆角有上限，边框用半透明发丝线</b><p>卡片圆角 24px，浮层才用阴影；按钮胶囊形不超过两层。</p></div></li>
+        <li><span>06</span><div><b>入场 ease-out，退出 ease-in</b><p>不写 transition: all；不动 width / height / top；只动 transform 与 opacity。</p></div></li>
+        <li><span>07</span><div><b>只自动播放静音、可暂停的短样片</b><p>减少动态效果时全部停在 poster；首屏视频不抢焦点、不发声。</p></div></li>
+        <li><span>08</span><div><b>媒体写死宽高，视口外用懒加载</b><p>视频给 poster 与 metadata，图片给 width / height；零布局偏移。</p></div></li>
+        <li><span>09</span><div><b>键盘能走完，焦点看得见</b><p>正文对比度 ≥ 4.5:1，按钮有名字，标签页用方向键，弹层能 Esc 关闭。</p></div></li>
+        <li><span>10</span><div><b>数字必须有出处</b><p>推断、建议值、未开始全部明标；不编用户量、不写「高级感」。</p></div></li>
+      </ol>
+    </div>
+
+    <div class="design-refs">
+      <div class="refs-head">
+        <h3>50 个参考仓库</h3>
+        <p>按五类整理：设计系统、组件与可访问性、动效与交互、去 AI 味与设计判断、排版与图形工具。</p>
+      </div>
+      <details class="refs-details">
+        <summary><span>查看 50 个仓库与 Stars</span><span class="sum-meta" id="refsMeta"></span></summary>
+        <div class="refs-groups" id="refsGroups"></div>
+      </details>
+    </div>
+
+    <div class="rounds-block">
+      <div class="rounds-head">
+        <h3>5 轮迭代，改到不心虚。</h3>
+        <p>每一轮都留下发现、改动和可复测的数字；完整记录在 <a href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates/blob/main/iterations/ROUND_LOG.md" target="_blank" rel="noopener">ROUND_LOG.md</a>。</p>
+      </div>
+      <ol class="rounds-grid">
+        <li class="round-card reveal"><span class="round-no">R1</span><h4>缩放对位</h4><div class="ba"><span class="ba-before">波纹 1/3</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">3/3</span></div><p>缩放中心乘放大倍数，贴边目标不再误判；偏差 ≤ 22px，Remotion 版差 ≤ 5px。</p></li>
+        <li class="round-card reveal"><span class="round-no">R2</span><h4>竖版重排</h4><div class="ba"><span class="ba-before">正文 8.4px</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">18.6px</span></div><p>片头按逗号断行；基础 1.35×、聚焦 2.2×；字幕 46px 移入下方安全区。</p></li>
+        <li class="round-card reveal"><span class="round-no">R3</span><h4>落拍与对比度</h4><div class="ba"><span class="ba-before">16/18</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">18/18</span></div><p>落拍检查改用半帧容差，补「每拍几帧」；标签对比度修复，axe 1 → 0。</p></li>
+        <li class="round-card reveal"><span class="round-no">R4</span><h4>诚实剪辑</h4><div class="ba"><span class="ba-before">结果 0.36s</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">≥ 1.5s</span></div><p>剪掉 2.6 秒等待必须加角标；45/45 组合结果停留达标，不把加载剪成瞬间完成。</p></li>
+        <li class="round-card reveal"><span class="round-no">R5</span><h4>首屏与文案</h4><div class="ba"><span class="ba-before">孤字 1</span><span class="ba-arrow" aria-hidden="true">→</span><span class="ba-after">0</span></div><p>标题改为「第 3 秒，先让人看到结果」；从 1.4 秒抽帧做封面；对仗套句 4 → 0。</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== ARCHIVE ============================== -->
+<section id="archive" class="section section-archive">
+  <div class="wrap">
+    <header class="section-head">
+      <h2>研究档案</h2>
+      <p class="lead">把判断留在台面上：需求、定价、风险、模型与验证。默认只展开一页，按需切换。</p>
+    </header>
+    <div class="archive-tabs" role="tablist" aria-label="研究档案">
+<button role="tab" id="atab-needs" aria-controls="apanel-needs" aria-selected="true" tabindex="0">需求与定价</button>
+<button role="tab" id="atab-principles" aria-controls="apanel-principles" aria-selected="false" tabindex="-1">第一性原理</button>
+<button role="tab" id="atab-scale" aria-controls="apanel-scale" aria-selected="false" tabindex="-1">百倍分析</button>
+<button role="tab" id="atab-risks" aria-controls="apanel-risks" aria-selected="false" tabindex="-1">20 项风险</button>
+<button role="tab" id="atab-models" aria-controls="apanel-models" aria-selected="false" tabindex="-1">20 个思维模型</button>
+<button role="tab" id="atab-ai" aria-controls="apanel-ai" aria-selected="false" tabindex="-1">AI 用法与流程</button>
+<button role="tab" id="atab-verify" aria-controls="apanel-verify" aria-selected="false" tabindex="-1">验证与版权</button>
+    </div>
+    <div class="archive-shell">
+<!-- PANEL:needs -->
+<div class="apanel" id="apanel-needs" role="tabpanel" aria-labelledby="atab-needs" tabindex="0">
+<div class="a-panel-intro"><h3>重写后的产品</h3><p>一套「换录屏就出片」的产品演示视频模板：15 / 30 / 60 秒三种叙事结构，16:9 / 9:16 / 1:1 三种比例，可重录的录屏脚本，自动跟随点击的缩放、按拍剪切和字幕；交付 FFmpeg 脚本版与 Remotion 工程版，另设固定时长的轻定制套餐。</p><ul class="a-ticks"><li>同一份分镜 JSON 能渲染出 16:9 和 9:16 两版</li><li>剪切点落拍，点击在缩放画面内，9:16 聚焦正文 ≥ 16 px（建议值）</li><li>音乐、字体、录屏内容三项授权有记录；不承诺播放量与转化</li></ul></div>
+<div class="a-two">
+<div class="a-card"><h4>和方向 08 / 12 的分工</h4><div class="a-tablewrap"><table class="a-table"><thead><tr><th>方向</th><th>管什么</th><th>粒度</th></tr></thead><tbody><tr><td><b>08 微交互动效规格包</b></td><td>按钮、开关、加载这类组件的时长、曲线、状态</td><td>一个组件 · 100–500 ms</td></tr><tr><td><b>12 Lottie / Rive 动效包</b></td><td>可循环、可交互的矢量动效资产</td><td>一个素材 · 1–3 秒</td></tr><tr><td><b>15 本方向</b></td><td>一段 15 / 30 / 60 秒视频的叙事顺序、镜头、剪切点、字幕和录屏处理</td><td>一支片子 · 15–60 秒</td></tr></tbody></table></div></div>
+<div class="a-card"><h4>原始一手素材从哪来</h4><ul class="a-list"><li><b>你自己的作品和原型</b>：样片只能用自己有权展示的产品录屏 <span class="a-dim">· 本人整理，去掉项目名和客户信息</span></li><li><b>主流产品发布视频的结构</b>：钩子多长、结果停多久、片尾放什么 <span class="a-dim">· 本人手动看并记录时长，不下载、不转载</span></li><li><b>开源录屏 / 渲染工具的真实行为</b>：模板参数要落到能跑的工具上 <span class="a-dim">· 本站 t2–t5 实测</span></li><li><b>平台的视频规格说明</b>：9:16 字幕位置、码率 <span class="a-dim">· 平台官方帮助页，只引用</span></li><li><b>7 天验证期间的咨询原话</b>：决定先卖模板还是轻定制 <span class="a-dim">· 本人记录</span></li></ul></div>
+</div>
+<h3 class="a-h3">谁会在什么时候买</h3><div class="a-grid-3">
+<article class="a-card"><div class="a-kicker">独立开发者 / AI 工具作者</div><dl class="a-dl"><dt>发布节点</dt><dd>上线、Product Hunt / 少数派 / 即刻发布、版本更新</dd><dt>视频用途</dt><dd>官网首屏、社媒发布、应用商店预览</dd><dt>付费触发点</dt><dd>发布日期定了，录屏太平淡，又不想学 AE</dd></dl></article>
+<article class="a-card"><div class="a-kicker">设计师 / 求职者</div><dl class="a-dl"><dt>发布节点</dt><dd>投递作品集、面试前</dd><dt>视频用途</dt><dd>作品集里的案例演示、面试开场 1 分钟</dd><dt>付费触发点</dt><dd>作品集里只有静态图，讲不清交互</dd></dl></article>
+<article class="a-card"><div class="a-kicker">创业团队</div><dl class="a-dl"><dt>发布节点</dt><dd>路演、融资、给客户演示</dd><dt>视频用途</dt><dd>路演 PPT 里嵌的 30–60 秒视频</dd><dt>付费触发点</dt><dd>路演前一周，需要稳定可控的成片</dd></dl></article>
+</div>
+<h3 class="a-h3">定价阶梯 <span class="a-badge">建议值</span></h3><div class="a-grid-3 a-tiers">
+<article class="a-card a-tier"><div class="a-kicker">模板</div><div class="a-price">¥39<span> 建议值</span></div><p class="a-tierbody">模板 A + 录屏脚本 + 分镜生成器说明</p><p class="a-dim">自动发货网盘链接；只答「步骤哪里跑不通」</p></article>
+<article class="a-card a-tier"><div class="a-kicker">模板 + 指导</div><div class="a-price">¥129<span> 建议值</span></div><p class="a-tierbody">模板 A + B + 30 分钟远程指导（帮你跑通第一支）</p><p class="a-dim">指导限 1 次、7 天内预约；不代剪</p></article>
+<article class="a-card a-tier"><div class="a-kicker">轻定制</div><div class="a-price">¥399<span> 建议值</span></div><p class="a-tierbody">1 支 30 秒成片，16:9 + 9:16 两版</p><p class="a-dim">素材由买家提供（录屏或可访问的产品、文案、Logo）；修改 2 次；3 个工作日交付；音乐用自制或买家授权曲目</p></article>
+</div>
+<h3 class="a-h3">交付清单</h3><div class="a-card a-pad0"><div class="a-tablewrap"><table class="a-table"><thead><tr><th>交付物</th><th>内容</th><th>形式</th></tr></thead><tbody>
+<tr><td><b>模板 A：15 / 30 秒发布片</b></td><td>片头（先给结果）、缩放聚焦、光标高亮、字幕、跳剪角标、片尾</td><td>FFmpeg 脚本版（免费软件）+ Remotion 工程版</td></tr>
+<tr><td><b>模板 B：60 秒作品集案例片</b></td><td>问题 → 三段演示 → 前后对比 → 收尾</td><td>同上</td></tr>
+<tr><td><b>录屏脚本模板</b></td><td>Playwright 脚本：注入光标和点击波纹、记录事件时间、闪帧对齐</td><td>JS 文件 + 说明</td></tr>
+<tr><td><b>分镜生成器</b></td><td>选类型、时长、比例，出分镜 JSON / Markdown</td><td>本站网页</td></tr>
+<tr><td><b>替换步骤</b></td><td>① 改分镜 JSON 的字幕和片名 → ② 用自己的产品跑录屏脚本 → ③ 运行渲染脚本 → ④ 手机上检查</td><td>README，每步一条命令</td></tr>
+<tr><td><b>导出参数</b></td><td>H.264 · 30 fps · 16:9 1920×1080 / 9:16 1080×1920 · AAC 192 kbps · 约 −14 LUFS</td><td>见生成器导出说明</td></tr>
+<tr><td><b>轻定制套餐</b></td><td>买家提供录屏或产品链接 + 文案，交付 1 支 30 秒成片（16:9 + 9:16）</td><td>固定 3 个工作日</td></tr>
+</tbody></table></div></div>
+<h3 class="a-h3">7 天最小验证 <span class="a-badge">成功线与止损线均为建议值</span></h3>
+<ol class="a-days">
+<li><span class="a-day">D1</span><div><b>选一个自己的作品（本站任一方向的网页或 HMI 原型），写 30 秒分镜</b><span>分镜 JSON</span></div></li>
+<li><span class="a-day">D2</span><div><b>写录屏脚本并录制，检查光标、波纹、对齐</b><span>源录屏 + 事件日志</span></div></li>
+<li><span class="a-day">D3</span><div><b>渲染 16:9 和 9:16 两版，手机上看字幕和文字大小</b><span>30–45 秒样片</span></div></li>
+<li><span class="a-day">D4</span><div><b>写 3 条标题和上架草稿（由本人决定是否发布）</b><span>草稿</span></div></li>
+<li><span class="a-day">D5–D7</span><div><b>本人发布后只记录咨询和收藏，不追发、不私信</b><span>咨询记录表</span></div></li>
+</ol><div class="a-two a-lines">
+<div class="a-callout a-line-ok"><b>成功线</b><p>7 天内 ≥ 5 次有效咨询（问价格、问能否用自己的录屏），或 ≥ 1 单轻定制</p></div>
+<div class="a-callout a-line-stop"><b>止损线</b><p>7 天 &lt; 2 次咨询：停止上架，样片只放进作品集；投入不超过 12 小时</p></div>
+</div>
+<h3 class="a-h3">上架标题草稿</h3><ol class="a-titles"><li>产品演示视频模板｜换录屏就出片，16:9 + 竖版一起出</li><li>独立开发者发布片模板｜自动跟随点击缩放 + 字幕 + 节拍剪辑</li><li>作品集交互演示视频｜30 秒讲清一个功能（可轻定制）</li></ol>
+<div class="a-two"><div class="a-card"><h4>产品与交付边界</h4><ul class="a-list"><li><b>不做</b>：不用他人产品录屏做样片；不承诺播放量和转化；不提供有版权的音乐和字体。</li><li><b>HMI 迁移</b>：座舱概念演示同样要讲清「一次操作完成什么」，节奏、聚焦和比例适配可直接复用。</li><li><b>7 天投入</b>：≤ 12 小时。</li></ul></div><div class="a-card"><h4>避坑清单</h4><ul class="a-list a-list-tight"><li><b>音乐授权</b>：样片用 FFmpeg 合成的节拍；交付时只给自制曲目或注明买家自备授权曲目</li><li><b>字体授权</b>：用 Noto Sans CJK（SIL OFL）；商用字体由买家提供授权</li><li><b>他人产品录屏</b>：样片只录自制虚构产品「小记」；不录任何真实品牌的界面</li><li><b>传播效果</b>：不承诺播放量、点赞、转化；只承诺交付物和修改次数</li><li><b>工具许可</b>：Remotion 对 &gt;3 人公司收费，卖给团队时写明；FFmpeg 版无此限制</li><li><b>隐私</b>：录屏前清空真实邮箱、密钥、客户名；脚本里用假数据</li><li><b>夸大性能</b>：跳过的等待必须加角标；不把加载剪成瞬间完成</li></ul></div></div>
+</div>
+<!-- PANEL:principles -->
+<div class="apanel" id="apanel-principles" role="tabpanel" aria-labelledby="atab-principles" tabindex="0" hidden>
+<p class="a-lead">问题：录屏工具越来越多（有的自带自动缩放），AI 也能生成视频，为什么还有人为一个演示视频模板付钱？</p><div class="a-principles">
+<article class="a-principle"><span class="a-pnum">01</span><div><h4>惯例与真相</h4><p>照搬惯例：演示片 = 录屏 + 背景音乐。只是历史习惯：按功能顺序从头演到尾。客观约束：观众在前几秒决定看不看，所以结构要先给结果；画面上的文字要在手机上看得清。</p></div></article>
+<article class="a-principle"><span class="a-pnum">02</span><div><h4>基础单元与成本</h4><p>基础单元＝一个镜头：时长（拍数）、画面、镜头动作、字幕、转场。成本：FFmpeg 渲染 12.6 秒两版只要 6.1 秒（t3）；贵的是想清楚分镜和录一遍干净的操作，约 2–4 小时（推断）。</p></div></article>
+<article class="a-principle"><span class="a-pnum">03</span><div><h4>需求是谁的</h4><p>是没有剪辑师的独立开发者和设计师。原始问题仍在：录屏平淡、看不出交互亮点。可以删：复杂转场、粒子特效、3D。先删，再把结果画面、缩放和节奏做准。</p></div></article>
+<article class="a-principle"><span class="a-pnum">04</span><div><h4>规模极大时</h4><p>做 100 支片子时，问题是一致性和返工：改一句文案要重剪。从零重做：分镜存成数据，录屏用脚本，渲染全自动；改文案 = 改 JSON 再跑一次。</p></div></article>
+<article class="a-principle"><span class="a-pnum">05</span><div><h4>抄不走的部分</h4><p>模板版式一天就能被仿。留得住的是：交互设计师对「哪一下是亮点」的判断、录屏脚本和对齐方法、以及每支片子积累下来的参数（缩放倍率、停留时长）。</p></div></article>
+<article class="a-principle"><span class="a-pnum">06</span><div><h4>赚钱还是创造价值</h4><p>目标是让一个产品的发布片在 1 天内做完，并且讲清楚。最坏结果：7 天没咨询，损失约 12 小时；样片和流程直接进作品集，可以接受。不愿面对的坏消息：录屏工具在快速内置自动缩放，纯模板的价值会被压缩。</p></div></article>
+<article class="a-principle"><span class="a-pnum">07</span><div><h4>结论与行动</h4><p>结论：值得 7 天低成本验证，卖点放在「叙事结构 + 可重录 + 一次出两种比例」，不放在特效。行动：① 本人确认标题与定价；② 本人决定是否发布；③ 记录 7 天咨询；④ 有人问轻定制再开放。</p></div></article>
+</div>
+</div>
+<!-- PANEL:scale -->
+<div class="apanel" id="apanel-scale" role="tabpanel" aria-labelledby="atab-scale" tabindex="0" hidden>
+<div class="a-two a-scale-top"><div class="a-card"><h4>真实运行数据（本机）</h4><div class="a-bars">
+<div class="a-bar-row"><div class="a-bar-head"><span>Playwright 录 10.8 秒操作</span><b>约 9 秒</b></div><div class="a-bar"><i style="width:50.8%"></i></div></div>
+<div class="a-bar-row"><div class="a-bar-head"><span>闪帧对齐 + 波纹检测</span><b>约 5 秒</b></div><div class="a-bar"><i style="width:28.2%"></i></div></div>
+<div class="a-bar-row"><div class="a-bar-head"><span>FFmpeg 渲染 16:9 + 9:16</span><b>6.1 秒</b></div><div class="a-bar"><i style="width:34.5%"></i></div></div>
+<div class="a-bar-row"><div class="a-bar-head"><span>Remotion 渲染 16:9 一版</span><b>17.7 秒</b></div><div class="a-bar"><i style="width:100.0%"></i></div></div>
+<div class="a-bar-row"><div class="a-bar-head"><span>auto-editor 粗剪</span><b>1–2 秒</b></div><div class="a-bar"><i style="width:8.5%"></i></div></div>
+</div><p class="a-dim">数据来源：trials/rec/events.json、t2_out.json、t3_out.json、t4_out.json、t5_out.json。</p></div>
+<div class="a-card a-bottleneck"><h4>真正的瓶颈不在渲染</h4><p>5 个机器环节加起来不到 40 秒；写分镜 + 调录屏脚本约 <b>2–4 小时</b>（推断，待计时验证）。</p><div class="a-bigstat"><b>≈ 0</b><span>渲染边际成本</span></div><p class="a-dim">100 倍要靠把判断存下来复用：结构库、参数默认值、录屏脚本。</p></div></div>
+<h3 class="a-h3">100 倍做法：把判断存进流程</h3><div class="a-card a-pad0"><div class="a-tablewrap"><table class="a-table"><thead><tr><th>卡点</th><th>现在</th><th>100 倍做法</th><th>风险</th></tr></thead><tbody>
+<tr><td><b>分镜</b></td><td>每支片子从头想</td><td>按产品类型 × 时长的结构库，生成器出初稿</td><td>结构雷同，需要人改钩子</td></tr>
+<tr><td><b>录屏</b></td><td>手动录，失误重来</td><td>脚本录屏，可重录</td><td>脚本维护成本；真实产品登录态</td></tr>
+<tr><td><b>缩放</b></td><td>在剪辑软件里逐段拉关键帧</td><td>事件日志自动生成关键帧</td><td>目标在边缘时会被夹边（t3 第 1 个点击偏左）</td></tr>
+<tr><td><b>比例</b></td><td>每种比例重剪</td><td>同一分镜出三种比例</td><td>9:16 文字小，要单独调缩放</td></tr>
+<tr><td><b>检查</b></td><td>人看</td><td>脚本检查剪切点、聚焦、字幕速度</td><td>脚本只能查可量化的部分</td></tr>
+</tbody></table></div></div>
+<p class="a-callout a-line-ok"><b>不改代码的最小动作</b>　把 t3 的参数写进模板 README：缩放 1.7 / 2.2、提前 0.1 秒、停留 0.9 秒、结果停留 ≥ 1.5 秒。</p>
+</div>
+<!-- PANEL:risks -->
+<div class="apanel" id="apanel-risks" role="tabpanel" aria-labelledby="atab-risks" tabindex="0" hidden>
+<p class="a-lead">每一项给出在本方向上的具体做法和可检测信号。</p><div class="a-risks">
+<article class="a-risk"><span class="a-rid">01</span><div><h4>自我认知偏差</h4><p>用 t2–t5 的数字说话，不写「高级感」这类无法检验的词</p><p class="a-signal"><span>检测信号</span>每条卖点能对应一个测试结果</p></div></article>
+<article class="a-risk"><span class="a-rid">02</span><div><h4>完美主义作品集陷阱</h4><p>先交 1 支 30 秒样片，不等三种时长都做完</p><p class="a-signal"><span>检测信号</span>D3 有成片</p></div></article>
+<article class="a-risk"><span class="a-rid">03</span><div><h4>调研无限延长</h4><p>工具调研止于 20 个仓库，Top 3 跑完就进入样片</p><p class="a-signal"><span>检测信号</span>D2 开始录屏</p></div></article>
+<article class="a-risk"><span class="a-rid">04</span><div><h4>技能焦虑</h4><p>Remotion 不会就用 FFmpeg 版；两条路线成片聚焦差 ≤ 5 px</p><p class="a-signal"><span>检测信号</span>样片按时完成</p></div></article>
+<article class="a-risk"><span class="a-rid">05</span><div><h4>证据不足</h4><p>没有细分成交样本，所有价格标「建议值」</p><p class="a-signal"><span>检测信号</span>页面无未标注的数字</p></div></article>
+<article class="a-risk"><span class="a-rid">06</span><div><h4>版权与授权</h4><p>音乐自制、字体 OFL、录屏只用自制产品</p><p class="a-signal"><span>检测信号</span>交付清单三项授权有记录</p></div></article>
+<article class="a-risk"><span class="a-rid">07</span><div><h4>他人产品录屏</h4><p>不录真实品牌界面做样片</p><p class="a-signal"><span>检测信号</span>样片只出现「小记」</p></div></article>
+<article class="a-risk"><span class="a-rid">08</span><div><h4>夸大产品速度</h4><p>跳过等待必须加角标</p><p class="a-signal"><span>检测信号</span>t3 成片有「已剪掉 2.6 秒等待」</p></div></article>
+<article class="a-risk"><span class="a-rid">09</span><div><h4>承诺传播效果</h4><p>文案只承诺交付物和修改次数</p><p class="a-signal"><span>检测信号</span>上架草稿无播放量承诺</p></div></article>
+<article class="a-risk"><span class="a-rid">10</span><div><h4>工具许可变化</h4><p>Remotion 5.0 许可会调整，卖给团队前复核 LICENSE.md</p><p class="a-signal"><span>检测信号</span>每次交付前核对一次</p></div></article>
+<article class="a-risk"><span class="a-rid">11</span><div><h4>定制范围蔓延</h4><p>轻定制写明 2 次修改、3 个工作日</p><p class="a-signal"><span>检测信号</span>超出部分另报价</p></div></article>
+<article class="a-risk"><span class="a-rid">12</span><div><h4>素材隐私</h4><p>录屏前换假数据，检查邮箱、密钥</p><p class="a-signal"><span>检测信号</span>成片逐帧抽查无真实信息</p></div></article>
+<article class="a-risk"><span class="a-rid">13</span><div><h4>9:16 文字过小</h4><p>9:16 基础缩放 1.35、聚焦 2.2</p><p class="a-signal"><span>检测信号</span>聚焦时正文 ≥ 16 px</p></div></article>
+<article class="a-risk"><span class="a-rid">14</span><div><h4>自动剪辑误伤</h4><p>auto-editor 粗剪后人工补回结果停留</p><p class="a-signal"><span>检测信号</span>结果画面 ≥ 1.5 秒</p></div></article>
+<article class="a-risk"><span class="a-rid">15</span><div><h4>平台遮挡</h4><p>竖版字幕避开底部 20%、右侧 15%（推断）</p><p class="a-signal"><span>检测信号</span>发布前用平台预览核对</p></div></article>
+<article class="a-risk"><span class="a-rid">16</span><div><h4>账号风控</h4><p>不抓取小红书，不批量发布</p><p class="a-signal"><span>检测信号</span>只人工发布与记录</p></div></article>
+<article class="a-risk"><span class="a-rid">17</span><div><h4>时间投入失控</h4><p>7 天总投入 ≤ 12 小时</p><p class="a-signal"><span>检测信号</span>每日记录时长</p></div></article>
+<article class="a-risk"><span class="a-rid">18</span><div><h4>HMI 主线偏离</h4><p>样片优先录 HMI 原型</p><p class="a-signal"><span>检测信号</span>作品集里至少 1 支 HMI 演示</p></div></article>
+<article class="a-risk"><span class="a-rid">19</span><div><h4>可访问性</h4><p>网页工具键盘可用、axe 0 违规</p><p class="a-signal"><span>检测信号</span>t1 / shot15 结果</p></div></article>
+<article class="a-risk"><span class="a-rid">20</span><div><h4>单一渠道依赖</h4><p>模板同时放作品集和个人网站</p><p class="a-signal"><span>检测信号</span>至少 2 个展示位置</p></div></article>
+</div>
+</div>
+<!-- PANEL:models -->
+<div class="apanel" id="apanel-models" role="tabpanel" aria-labelledby="atab-models" tabindex="0" hidden>
+<p class="a-lead">逐项对照网站内容；原清单缺少节奏和剪辑方面的模型，补充 6 个。</p><div class="a-models">
+<article class="a-model"><span class="a-mid">01</span><div><b>第一性原理</b><p>演示片的基本单元是镜头，不是特效</p></div></article>
+<article class="a-model"><span class="a-mid">02</span><div><b>逆向思维</b><p>先写「观众第 3 秒还不知道这是什么」会怎样，再定钩子</p></div></article>
+<article class="a-model"><span class="a-mid">03</span><div><b>二阶效应</b><p>自动缩放让每支片子都一样，结构和判断才是差异</p></div></article>
+<article class="a-model"><span class="a-mid">04</span><div><b>机会成本</b><p>7 天 ≤ 12 小时，止损线明确</p></div></article>
+<article class="a-model"><span class="a-mid">05</span><div><b>帕累托</b><p>结果画面、缩放、节奏三件事决定大部分观感</p></div></article>
+<article class="a-model"><span class="a-mid">06</span><div><b>约束理论</b><p>瓶颈在分镜和录屏，不在渲染</p></div></article>
+<article class="a-model"><span class="a-mid">07</span><div><b>最小可行</b><p>1 支 30 秒样片 + 上架草稿</p></div></article>
+<article class="a-model"><span class="a-mid">08</span><div><b>可证伪</b><p>每个卖点都有对应测试，可以被推翻</p></div></article>
+<article class="a-model"><span class="a-mid">09</span><div><b>复利</b><p>每支片子的参数沉淀成模板默认值</p></div></article>
+<article class="a-model"><span class="a-mid">10</span><div><b>护城河</b><p>交互判断 + 录屏脚本 + 参数库</p></div></article>
+<article class="a-model"><span class="a-mid">11</span><div><b>用户旅程</b><p>发布节点 → 视频用途 → 付费触发点</p></div></article>
+<article class="a-model"><span class="a-mid">12</span><div><b>待办任务（JTBD）</b><p>买家要的是「发布那天有一支讲清楚的片子」</p></div></article>
+<article class="a-model"><span class="a-mid">13</span><div><b>峰终定律</b><p>结果画面停留和片尾决定记忆点</p></div></article>
+<article class="a-model"><span class="a-mid">14</span><div><b>认知负荷</b><p>一个镜头只讲一件事，字幕每秒 ≤ 5 字</p></div></article>
+<article class="a-model"><span class="a-mid">15</span><div><b>信噪比</b><p>去掉等待，但标出来</p></div></article>
+<article class="a-model"><span class="a-mid">16</span><div><b>系统思维</b><p>分镜、录屏、渲染、检查是一条链</p></div></article>
+<article class="a-model"><span class="a-mid">17</span><div><b>冗余与降级</b><p>FFmpeg 和 Remotion 两条渲染路线</p></div></article>
+<article class="a-model"><span class="a-mid">18</span><div><b>测量即管理</b><p>剪切点、聚焦、文字大小都量化</p></div></article>
+<article class="a-model"><span class="a-mid">19</span><div><b>风险对冲</b><p>模板和轻定制两条线，先验证哪条有人问</p></div></article>
+<article class="a-model"><span class="a-mid">20</span><div><b>预演（事前验尸）</b><p>假设 7 天零咨询，原因清单写在止损线旁</p></div></article>
+</div><h3 class="a-h3">补充的 6 个剪辑模型</h3><div class="a-extra">
+<div class="a-extracard"><b>节拍网格</b><p>剪切点落在 60/BPM 的整数倍上，画面和音乐同步，返工时也好对齐</p></div>
+<div class="a-extracard"><b>提前量</b><p>缩放关键帧比点击早 0.1 秒，抵消录制延迟和观众反应时间</p></div>
+<div class="a-extracard"><b>比例不是缩放</b><p>9:16 要重新决定缩放和字幕位置，不能直接缩小</p></div>
+<div class="a-extracard"><b>可重录</b><p>录屏脚本让「改一句文案」变成重跑一次脚本</p></div>
+<div class="a-extracard"><b>诚实剪辑</b><p>跳过的等待要说明，否则买家的用户会觉得被骗</p></div>
+<div class="a-extracard"><b>确定性渲染</b><p>同一份分镜两种引擎渲染，聚焦差 ≤ 5 px，说明参数可移植</p></div>
+</div>
+</div>
+<!-- PANEL:ai -->
+<div class="apanel" id="apanel-ai" role="tabpanel" aria-labelledby="atab-ai" tabindex="0" hidden>
+<p class="a-lead">四档的差别：谁决定观众在第几秒看到结果，谁能把这件事做成可重复的流程。</p><div class="a-salary">
+<article class="a-card a-salary-card"><div class="a-kicker">30–80w · 帮忙剪片</div><h4>30–80w 档怎么用 AI</h4><dl class="a-dl"><dt>人做什么</dt><dd>让 AI 配字幕、加转场</dd><dt>方向 15 的工作流</dt><dd>一支片子剪一次，换产品重来</dd><dt>别人抄不走</dt><dd>手快</dd></dl></article>
+<article class="a-card a-salary-card"><div class="a-kicker">100–300w · 模板流水线</div><h4>100–300w 档怎么用 AI</h4><dl class="a-dl"><dt>人做什么</dt><dd>定分镜结构、缩放规则、剪切点</dd><dt>方向 15 的工作流</dt><dd>分镜 JSON → 录屏脚本 → 事件转关键帧 → FFmpeg / Remotion 渲染 → 手机检查</dd><dt>别人抄不走</dt><dd>脚本 + 参数</dd></dl></article>
+<article class="a-card a-salary-card"><div class="a-kicker">500w–千万 · 标准制定者</div><h4>500w–千万 档怎么用 AI</h4><dl class="a-dl"><dt>人做什么</dt><dd>定义「一支演示片可以发布」要过的检查</dd><dt>方向 15 的工作流</dt><dd>把节拍、结果停留、跳剪角标、字幕阅读速度、授权写成团队发布清单</dd><dt>别人抄不走</dt><dd>规范被团队采用</dd></dl></article>
+<article class="a-card a-salary-card"><div class="a-kicker">上亿 · 决策沙盘</div><h4>上亿 档怎么用 AI</h4><dl class="a-dl"><dt>人做什么</dt><dd>决定卖模板、卖服务还是做工具</dd><dt>方向 15 的工作流</dt><dd>推演：模板 / 轻定制 / 录屏 SaaS，各自的人力成本和被录屏工具内置功能替代的风险</dd><dt>别人抄不走</dt><dd>路线判断</dd></dl></article>
+</div><div class="a-two"><div class="a-card"><h4>现在就能跑的工作流（个人、零额外资源）</h4><ol class="a-list a-ol"><li>用本站生成器出一份 30 秒分镜，把字幕改成你的产品。</li><li>改 t2 的录屏脚本，指向你自己的原型网页，录一遍。</li><li>跑 t3，得到 16:9 和 9:16 两版；手机上看字幕。</li><li>让模型扮演第一次看的观众：第 3 秒知道这是什么吗？看不懂就改钩子。</li></ol><p class="a-dim">对 HMI 转型的直接迁移：座舱概念视频同样要「一次操作讲一件事」；录屏脚本 + 自动聚焦可以用在 Figma 原型和网页 HMI 原型上。</p></div>
+<div class="a-card"><h4>流程的三个分支</h4><div class="a-branches"><div class="a-branch"><b>正常执行</b><p>选类型 / 时长 / 比例 → 模型写字幕初稿 → 人定钩子和结果镜头、跑录屏 → 自动检查（落拍 / 聚焦 / 字数）→ 手机审片 → 渲染两版。</p></div><div class="a-branch"><b>模型超时</b><p>写字幕超过 20 秒（建议值）没有返回，就用生成器里按产品类型预置的本地字幕模板，人改两三处，流程不中断。</p></div><div class="a-branch"><b>人工退回</b><p>审片发现某个镜头看不清、等待没标注或结果停留太短，只重做被退回的镜头，再跑一次自动检查。</p></div></div></div></div>
+</div>
+<!-- PANEL:verify -->
+<div class="apanel" id="apanel-verify" role="tabpanel" aria-labelledby="atab-verify" tabindex="0" hidden>
+<div class="a-two"><div class="a-card"><h4>这个网站的价值</h4><ul class="a-list"><li>把方向 15 从「卖动效模板」改写成「换录屏就能出片的叙事模板」：分镜结构、可重录的录屏脚本、自动聚焦、按拍剪切、一次出两种比例。</li><li>提供一个可用的分镜生成器：选产品类型、时长和比例，生成镜头、时长、字幕、转场和节拍点，浏览器里实时预览，可导出 WebM 预览和 JSON / Markdown。</li><li>放了两支本机渲染的样片（16:9、9:16），录的是自制的虚构产品，音轨是合成节拍。</li><li>说明和 08（组件动效）、12（动效素材）的分工：本方向管一支片子的叙事和剪辑。</li></ul></div><div class="a-card"><h4>必要性怎么判断</h4><p class="a-para">已知证据（需求原文，邻近直接证据）：媒体报道陈永仁做 AI 视频定制，累计 3000 余条订单（媒体 + 平台口径）；小红书「王旋的成长日记」信息流剪辑 1 对 1 + 作品集 399 元，累计 696（第三方榜单「累计已售」口径）。</p><p class="a-para">未知：「产品演示 / 发布动效」细分没有单独成交样本；模板和轻定制哪个更受欢迎。成功线与止损线见 01 ④，都是建议值。</p></div></div>
+<h3 class="a-h3">有效性怎么验证</h3><div class="a-card a-pad0"><div class="a-tablewrap"><table class="a-table"><thead><tr><th>要验证什么</th><th>指标</th><th>数据来源</th><th>状态</th></tr></thead><tbody>
+<tr><td><b>录屏能对齐</b></td><td>点击波纹 3/3 检测到，比日志晚 67–88 ms</td><td class="a-mono">trials/t2_out.json</td><td><span class="a-status a-stat-done">已实测</span></td></tr>
+<tr><td><b>聚焦跟得上点击</b></td><td>3/3 在缩放画面内，偏差 ≤ 22 px；Remotion 版相差 ≤ 5 px</td><td class="a-mono">t3 / t4</td><td><span class="a-status a-stat-done">已实测</span></td></tr>
+<tr><td><b>剪切点落拍</b></td><td>场景检测 2/3（同界面跳剪不可检测）</td><td class="a-mono">t3</td><td><span class="a-status a-stat-done">已实测</span></td></tr>
+<tr><td><b>竖版可读</b></td><td>9:16 正文 11.4 px（常态）/ 18.6 px（聚焦）</td><td class="a-mono">t3</td><td><span class="a-status a-stat-done">已实测</span></td></tr>
+<tr><td><b>网页工具可用</b></td><td>18/18 项检查，axe 违规 0</td><td class="a-mono">t1</td><td><span class="a-status a-stat-done">已实测</span></td></tr>
+<tr><td><b>真实买家能跑通</b></td><td>买家用自己的产品按 README 跑一遍并计时</td><td class="a-mono">待测</td><td><span class="a-status a-stat-todo">未开始</span></td></tr>
+<tr><td><b>有人愿意付费</b></td><td>7 天咨询 / 购买意向</td><td class="a-mono">平台后台（本人查看）</td><td><span class="a-status a-stat-todo">未上架</span></td></tr>
+</tbody></table></div></div>
+<div class="a-two"><div class="a-card"><h4>数据、版权与隐私</h4><ul class="a-list"><li>样片录的是自制的虚构产品「小记」（trials/demo-app），界面、文案、人名都是编的；没有使用任何真实产品的录屏。</li><li>音轨是 FFmpeg aevalsrc 合成的节拍；字幕字体是 Noto Sans CJK（SIL OFL 1.1）。</li><li>页面视觉由真实样片帧、数据与 CSS / Canvas 生成，不使用 AI 生成示意图。</li><li>生成器和预览都在浏览器本地运行，不上传任何内容。</li><li>Remotion 许可：个人和 ≤3 名员工的营利组织免费；本页的 Remotion 试跑属于个人使用。</li></ul></div><div class="a-card"><h4>证据口径</h4><ul class="a-list"><li>GitHub 数据取自 2026-12-17 06:54–06:55（上海时间）的查询，Stars 会变化。</li><li>渲染耗时为本机单次运行（无 GPU），不同机器会有差异；Playwright 录像为 25 fps。</li><li>定价、时长、倍率、阈值都是建议值或推断，已在原处标注。</li></ul><p class="a-dim">完整报告与原始结果：<a href="report.md">report.md</a> · <a href="trials/t1_out.json">t1_out.json</a> · <a href="trials/t2_out.json">t2_out.json</a> · <a href="trials/t3_out.json">t3_out.json</a> · <a href="trials/t4_out.json">t4_out.json</a> · <a href="trials/t5_out.json">t5_out.json</a></p></div></div>
+</div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer><span>方向 15 · 2026-12-17 · 证据口径见 #verify</span><a href="#top">回到顶部 ↑</a></footer>
-<script src="shots-data.js"></script><script src="assets-data-hero.js"></script><script src="assets-data-desk.js"></script><script src="assets-data-hmi.js"></script><script src="assets-data-v16.js"></script><script src="assets-data-v9.js"></script><script src="app.js"></script></body></html>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>先把第 3 秒做对。</h2>
+      <p>先生成一份分镜，再录一遍自己的产品。</p>
+      <div class="footer-actions">
+        <a class="btn btn-primary" href="#studio">打开分镜生成器 <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates" target="_blank" rel="noopener">查看 GitHub 仓库</a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28" width="28" height="28"><rect width="28" height="28" rx="7" fill="#17171a"/><rect x="6" y="7" width="3" height="14" rx="1.5" fill="#ff4f38"/><rect x="11.5" y="7" width="10.5" height="3" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="12.5" width="7.5" height="3" rx="1.5" fill="#f5f5f7"/><rect x="11.5" y="18" width="9" height="3" rx="1.5" fill="#f5f5f7"/></svg></span>
+          <span class="brand-name">Sidebiz <span class="brand-num">15</span></span>
+        </a>
+        <p>产品演示视频模板。第 3 秒先给结果，再讲怎么做。</p>
+      </div>
+      <div>
+        <h3>站内</h3>
+        <ul><li><a href="#sample">样片与拉片</a></li><li><a href="#kit">模板里有什么</a></li><li><a href="#studio">分镜生成器</a></li><li><a href="#repos">开源项目与全球参照</a></li><li><a href="#design">设计规范</a></li><li><a href="#archive">研究档案</a></li></ul>
+      </div>
+      <div>
+        <h3>数据与源码</h3>
+        <ul>
+          <li><a href="https://github.com/wulinjun007/sidebiz-15-product-demo-video-templates" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="report.md">完整报告 report.md</a></li>
+          <li><a href="samples/ranked-repos.json">20 个开源项目数据</a></li>
+          <li><a href="samples/design-refs.json">50 个设计参考仓库</a></li>
+          <li><a href="samples/global-refs.json">全球参照产品</a></li>
+          <li><a href="trials/t3_ffmpeg.py">FFmpeg 渲染脚本</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>说明</h3>
+        <p class="footer-note">样片录的是虚构产品「小记」，仅作模板示例。成片字体 Noto Sans CJK（SIL OFL 1.1）；音轨为 FFmpeg 合成。页面无追踪脚本、无外部请求。</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sidebiz 15 · 数据核对 2026-12-18</span>
+      <span>HTML · CSS · Canvas · 无外部依赖</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 全屏拉片弹层（Apple Slides 式） -->
+<dialog class="slide-dialog" id="slideDialog" aria-labelledby="slideTitle">
+  <div class="slide-shell">
+    <button class="slide-close" id="slideClose" type="button" aria-label="关闭拉片"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l11 11m0-11l-11 11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button class="slide-nav slide-prev" id="slidePrev" type="button" aria-label="上一帧"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M11 3.5L5.5 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <figure class="slide-figure">
+      <img id="slideImg" src="media/frames/s1.jpg" width="1280" height="720" alt="">
+      <figcaption>
+        <div class="slide-meta"><span id="slideCount">1 / 4</span><span id="slideTime">0.0–2.4 秒</span></div>
+        <h3 id="slideTitle">S1 · 钩子</h3>
+        <p id="slideBody">先放结果：42 分钟会议，整理成 3 条待办。片名压在画面上方，2.4 秒后硬切到演示。</p>
+      </figcaption>
+    </figure>
+    <button class="slide-nav slide-next" id="slideNext" type="button" aria-label="下一帧"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M7 3.5L12.5 9 7 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="slide-dots" id="slideDots" role="tablist" aria-label="选择镜头"></div>
+  </div>
+</dialog>
+
+<script src="shots-data.js"></script>
+<script src="repos-data.js"></script>
+<script src="refs-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
